@@ -50,6 +50,22 @@ section.on{display:block}
 .b-pend{background:#eef1f4;color:var(--pend)} .b-order{background:#fff6da;color:var(--wait)} .b-ship{background:#e3f0ff;color:var(--blue)} .b-done{background:#e4f6ec;color:var(--ok)}
 .tag{display:inline-block;font-size:11px;background:#eef3f9;color:var(--blue);padding:2px 8px;border-radius:6px;margin-right:6px}
 .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.g-head{display:flex;font-size:11px;color:var(--muted);margin-bottom:6px}
+.g-head .sp{width:94px;flex:none}
+.g-head .days{flex:1;display:flex}
+.g-head .d{flex:1;text-align:center;border-left:1px solid var(--line)}
+.g-row{display:flex;align-items:center;margin-bottom:7px}
+.g-row .lab{width:94px;flex:none;font-size:12px;font-weight:600;padding-right:6px;line-height:1.2}
+.g-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:6px;overflow:hidden}
+.g-bar{position:absolute;top:3px;height:20px;border-radius:5px;display:flex;align-items:center;padding:0 7px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden}
+.g-eng{background:var(--blue)} .g-buy{background:#b5791f} .g-clean{background:var(--ok)}
+.g-done{opacity:.55}
+.g-today{position:absolute;top:0;width:2px;background:#e23b3b;z-index:5}
+.g-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.g-legend b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.g-list{margin-top:14px}
+.g-item{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.g-item .wt{font-weight:600} .g-item .dt{color:var(--blue)}
 .foot{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
 .sum{display:flex;justify-content:space-between;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
 </style>
@@ -65,6 +81,7 @@ section.on{display:block}
 <nav>
   <button class="on" data-t="quote">報價</button>
   <button data-t="plan">空間規劃</button>
+  <button data-t="gantt">排程</button>
   <button data-t="site">現場照片</button>
   <button data-t="buy">採購家具</button>
 </nav>
@@ -89,6 +106,16 @@ section.on{display:block}
     <div id="plansbox"></div>
     <div class="ph" style="margin-top:12px"><div class="ic">🎨</div><p>地板分區設計圖</p><p style="font-size:12px;margin-top:6px">綠＝主空間 / 紅＝玄關區，設計版本出圖後放這</p></div>
     <div class="note">配置重點：全室油漆＋大門彩鋼漆改色、浴室塑料天花（含維修孔）、主空間＋玄關地板分區、照明（大吸頂燈×1／小吸頂燈×2／玄關燈／軌道燈）。</div>
+  </section>
+
+  <!-- 排程 甘特 -->
+  <section id="gantt">
+    <div class="h2"><span class="dot"></span>工程排程 ・ 預計時程</div>
+    <div class="note" id="g-sub" style="margin:0 0 12px">開工日與各工種進場日，業主一眼看懂整個工程怎麼走。</div>
+    <div class="g-legend"><span><b class="g-eng"></b>工程</span><span><b class="g-clean"></b>清潔</span><span><b class="g-buy"></b>採購/進場</span><span style="color:#e23b3b">│ 今天</span></div>
+    <div id="ganttchart"></div>
+    <div class="g-list" id="ganttlist"></div>
+    <div class="note">※ 此為預計時程，實際以現場進度為準，有調整會即時更新。</div>
   </section>
 
   <!-- 現場照片 -->
@@ -211,6 +238,44 @@ document.getElementById('buygrid').innerHTML=
  <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
 const done=BUY.filter(x=>x.st==='done').length;
 document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
+
+// ===== 排程 甘特（開工日＋各工種進場日＋工期；草稿，待Kevin改日期確認）=====
+const START="2026-12-22"; // 開工日（暫定）
+const SCHEDULE=[
+ {n:"拆除清運",s:0,d:2,t:"eng"},
+ {n:"泥作",s:2,d:4,t:"eng"},
+ {n:"水電",s:4,d:6,t:"eng"},
+ {n:"天花輕鋼架",s:8,d:3,t:"eng"},
+ {n:"油漆",s:11,d:4,t:"eng"},
+ {n:"地板",s:15,d:3,t:"eng"},
+ {n:"空調",s:16,d:2,t:"eng"},
+ {n:"燈具",s:17,d:2,t:"eng"},
+ {n:"設備安裝",s:18,d:2,t:"eng"},
+ {n:"完工清潔",s:20,d:2,t:"clean"},
+ {n:"家具採購進場",s:19,d:4,t:"buy"},
+];
+(function(){
+ const start=new Date(START+"T00:00:00");
+ const total=Math.max.apply(null,SCHEDULE.map(x=>x.s+x.d));
+ const today=new Date(); const todayOff=(today-start)/86400000;
+ const fmt=o=>{const dd=new Date(start.getTime()+o*86400000);return (dd.getMonth()+1)+"/"+dd.getDate();};
+ let chart='';
+ SCHEDULE.forEach(x=>{
+  const done=todayOff>=x.s+x.d;
+  chart+=`<div class="g-row"><div class="lab">${x.n}</div><div class="g-track">`+
+    `<div class="g-bar g-${x.t} ${done?'g-done':''}" style="left:${x.s/total*100}%;width:${x.d/total*100}%">${x.d}天</div>`+
+    `</div></div>`;
+ });
+ document.getElementById('ganttchart').innerHTML=chart;
+ if(todayOff>=0&&todayOff<=total){
+  document.querySelectorAll('#ganttchart .g-track').forEach(tr=>{
+   const m=document.createElement('div');m.className='g-today';m.style.left=(todayOff/total*100)+'%';m.style.height='100%';tr.appendChild(m);
+  });
+ }
+ document.getElementById('g-sub').textContent=`開工 ${fmt(0)}，預計 ${total} 天完工（約 ${fmt(total)}）。下方為各工種進場時程：`;
+ document.getElementById('ganttlist').innerHTML=SCHEDULE.slice().sort((a,b)=>a.s-b.s).map(x=>
+  `<div class="g-item"><span class="wt">${x.n}</span><span class="dt">${fmt(x.s)} – ${fmt(x.s+x.d)}（${x.d}天）</span></div>`).join('');
+})();
 
 // ===== tab =====
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
