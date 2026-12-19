@@ -33,10 +33,13 @@ section.on{display:block}
 .ph{border:2px dashed var(--line);border-radius:14px;padding:40px 18px;text-align:center;color:var(--muted);background:#fbfdff}
 .ph .ic{font-size:34px}
 .steps{display:flex;gap:6px;margin:14px 0}
-.step{flex:1;text-align:center;font-size:11px;color:var(--pend)}
+.step{flex:1;text-align:center;font-size:11px;color:var(--pend);cursor:pointer;padding:4px 2px;border-radius:8px}
 .step .bar{height:6px;border-radius:4px;background:var(--line);margin-bottom:6px}
 .step.done .bar{background:var(--ok)} .step.done{color:var(--ok);font-weight:700}
 .step.now .bar{background:var(--wait)} .step.now{color:var(--wait);font-weight:700}
+.step.sel{background:#eef3f9} .step.sel .bar{background:var(--blue)} .step.sel{color:var(--blue);font-weight:700}
+.zone-label{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0 8px;display:flex;align-items:center;gap:6px}
+.zone-label::before{content:"";width:4px;height:14px;background:var(--blue);border-radius:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .item .thumb{height:120px;background:#eef3f9;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:30px}
@@ -91,8 +94,11 @@ section.on{display:block}
   <!-- 現場照片 -->
   <section id="site">
     <div class="h2"><span class="dot"></span>現場進度 ・ 施工照片</div>
+    <div class="zone-label">平面圖</div>
+    <div id="siteplan" class="ph"><div class="ic">📐</div><p>平面圖整理中</p><p style="font-size:12px;margin-top:6px">放上後，可對照現場照片在哪個位置</p></div>
+    <div class="zone-label">施工照片（點階段查看）</div>
     <div class="steps" id="steps"></div>
-    <div class="ph"><div class="ic">📷</div><p>施工開始後，師傅現場照片會陸續更新在這</p><p style="font-size:12px;margin-top:6px">原始屋況 → 拆除 → 水電 → 泥作 → 油漆 → 完工</p></div>
+    <div id="stagephotos"></div>
     <div class="note">※ 每個階段的現場照片會自動分門別類上傳，您隨時登入即可看到最新進度。</div>
   </section>
 
@@ -108,10 +114,32 @@ section.on{display:block}
 </main>
 
 <script>
-// ===== 現場六階段（status: done / now / pend）=====
-const STAGES=[["原始屋況","now"],["拆除","pend"],["水電","pend"],["泥作","pend"],["油漆","pend"],["完工","pend"]];
-document.getElementById('steps').innerHTML=STAGES.map(([n,s])=>
- `<div class="step ${s==='done'?'done':s==='now'?'now':''}"><div class="bar"></div>${n}</div>`).join('');
+// ===== 現場六階段（status: done已完成 / now進行中 / pend未開始；photos=該階段照片檔路徑）=====
+// 更新進度：改 st；上照片：把檔名加進 photos 陣列（放 assets/site/）
+const STAGES=[
+ {n:"原始屋況",st:"now",photos:[]},
+ {n:"拆除",st:"pend",photos:[]},
+ {n:"水電",st:"pend",photos:[]},
+ {n:"泥作",st:"pend",photos:[]},
+ {n:"油漆",st:"pend",photos:[]},
+ {n:"完工",st:"pend",photos:[]},
+];
+let curStage=0;
+function renderStages(){
+ document.getElementById('steps').innerHTML=STAGES.map((s,i)=>
+  `<div class="step ${s.st==='done'?'done':s.st==='now'?'now':''} ${i===curStage?'sel':''}" data-i="${i}"><div class="bar"></div>${s.n}</div>`).join('');
+ document.querySelectorAll('#steps .step').forEach(el=>el.onclick=()=>{curStage=+el.dataset.i;renderStages();renderStagePhotos();});
+}
+function renderStagePhotos(){
+ const s=STAGES[curStage];
+ const box=document.getElementById('stagephotos');
+ if(s.photos.length){
+  box.innerHTML='<div class="grid">'+s.photos.map(p=>`<div class="card"><img src="${p}" alt="${s.n}" loading="lazy"></div>`).join('')+'</div>';
+ }else{
+  box.innerHTML=`<div class="ph"><div class="ic">📷</div><p>「${s.n}」階段照片施工後上傳</p><p style="font-size:12px;margin-top:6px">師傅現場拍照即自動歸到這個階段</p></div>`;
+ }
+}
+renderStages();renderStagePhotos();
 
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
 // 要更新進度：改每筆的 st 即可（pend→order→ship→done）
