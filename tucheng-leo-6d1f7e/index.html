@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好厝 ｜ 土城裕民路套房翻新・業主專案系統</title>
+<style>
+:root{--blue:#2b6cb0;--blue-d:#1a4a7a;--bg:#f4f7fb;--card:#fff;--ink:#1f2d3d;--muted:#5c6b7a;--line:#e3eaf2;
+--ok:#237a4b;--wait:#8a6d00;--pend:#5e6e7e;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;padding:22px 18px 18px}
+.brand{font-size:13px;letter-spacing:3px;opacity:.85}
+h1{font-size:20px;margin-top:4px;font-weight:700}
+.sub{font-size:13px;opacity:.9;margin-top:6px}
+.meta{display:flex;gap:16px;margin-top:12px;font-size:12px;opacity:.95;flex-wrap:wrap}
+.meta b{font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:#fff;display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1 0 auto;min-width:88px;border:0;background:none;padding:13px 10px;font-size:14px;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
+main{padding:16px 14px 60px;max-width:760px;margin:0 auto}
+section{display:none;animation:f .25s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h2{font-size:17px;font-weight:700;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(31,45,61,.04)}
+.card img{width:100%;display:block}
+.pad{padding:14px}
+.total{background:var(--blue);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.total .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;opacity:.92}
+.total .big{font-size:22px;font-weight:800;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:10px}
+.ph{border:2px dashed var(--line);border-radius:14px;padding:40px 18px;text-align:center;color:var(--muted);background:#fbfdff}
+.ph .ic{font-size:34px}
+.steps{display:flex;gap:6px;margin:14px 0}
+.step{flex:1;text-align:center;font-size:11px;color:var(--pend)}
+.step .bar{height:6px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.step.done .bar{background:var(--ok)} .step.done{color:var(--ok);font-weight:700}
+.step.now .bar{background:var(--wait)} .step.now{color:var(--wait);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item .thumb{height:120px;background:#eef3f9;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:30px}
+.item .ip{padding:10px}
+.item .nm{font-size:13px;font-weight:600;line-height:1.35;height:36px;overflow:hidden}
+.item .pr{font-size:14px;color:var(--blue);font-weight:700;margin-top:4px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:7px}
+.b-pend{background:#eef1f4;color:var(--pend)} .b-order{background:#fff6da;color:var(--wait)} .b-ship{background:#e3f0ff;color:var(--blue)} .b-done{background:#e4f6ec;color:var(--ok)}
+.tag{display:inline-block;font-size:11px;background:#eef3f9;color:var(--blue);padding:2px 8px;border-radius:6px;margin-right:6px}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
+.sum{display:flex;justify-content:space-between;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">好 厝 HAOJING</div>
+  <h1>土城裕民路套房翻新</h1>
+  <div class="sub">業主專案系統 ｜ 一頁看懂：報價 · 平面 · 現場 · 採購</div>
+  <div class="meta"><span>👤 業主 <b>Leo</b></span><span>📍 土城區裕民路</span><span>🗓 2026/12</span></div>
+</header>
+
+<nav>
+  <button class="on" data-t="quote">報價</button>
+  <button data-t="plan">空間規劃</button>
+  <button data-t="site">現場照片</button>
+  <button data-t="buy">採購家具</button>
+</nav>
+
+<main>
+  <!-- 報價 -->
+  <section id="quote" class="on">
+    <div class="h2"><span class="dot"></span>工程報價單</div>
+    <div class="total">
+      <div class="row"><span>工程款小計</span><span>NT$ 320,322</span></div>
+      <div class="row"><span>監工費 15%</span><span>NT$ 48,048</span></div>
+      <div class="row"><span>營業稅 5%</span><span>NT$ 18,419</span></div>
+      <div class="row big"><span>含稅總計</span><span>NT$ 386,789</span></div>
+    </div>
+    <div class="card"><img src="assets/報價v20.jpg" alt="報價單"></div>
+    <div class="note">※ 本報價有效期 30 天，實際以正式合約為準。軟裝家具另附逐項明細於「採購家具」分頁。</div>
+  </section>
+
+  <!-- 空間規劃 -->
+  <section id="plan">
+    <div class="h2"><span class="dot"></span>空間規劃 ・ 平面與配置</div>
+    <div class="ph"><div class="ic">📐</div><p>平面圖＋隔間家具配置圖</p><p style="font-size:12px;margin-top:6px">（整理中，確認後放上）</p></div>
+    <div class="ph" style="margin-top:12px"><div class="ic">🎨</div><p>地板分區設計圖</p><p style="font-size:12px;margin-top:6px">綠＝主空間 / 紅＝玄關區，設計版本出圖後放這</p></div>
+    <div class="note">配置重點：全室油漆＋大門彩鋼漆改色、浴室塑料天花（含維修孔）、主空間＋玄關地板分區、照明（大吸頂燈×1／小吸頂燈×2／玄關燈／軌道燈）。</div>
+  </section>
+
+  <!-- 現場照片 -->
+  <section id="site">
+    <div class="h2"><span class="dot"></span>現場進度 ・ 施工照片</div>
+    <div class="steps" id="steps"></div>
+    <div class="ph"><div class="ic">📷</div><p>施工開始後，師傅現場照片會陸續更新在這</p><p style="font-size:12px;margin-top:6px">原始屋況 → 拆除 → 水電 → 泥作 → 油漆 → 完工</p></div>
+    <div class="note">※ 每個階段的現場照片會自動分門別類上傳，您隨時登入即可看到最新進度。</div>
+  </section>
+
+  <!-- 採購家具 -->
+  <section id="buy">
+    <div class="h2"><span class="dot"></span>預計採購家具家電</div>
+    <div class="sum"><span>採購進度</span><span id="buysum"></span></div>
+    <div id="buygrid"></div>
+    <div class="note">採購進度說明：<span class="badge b-pend">待下單</span><span class="badge b-order">已下單</span><span class="badge b-ship">運送中</span><span class="badge b-done">已到貨</span>　每樣東西訂了、大概何時到，都會即時更新。</div>
+  </section>
+
+  <div class="foot">好厝 HAOJING ・ 讓裝修看得見<br>本頁為 Leo 專屬，請勿外傳</div>
+</main>
+
+<script>
+// ===== 現場六階段（status: done / now / pend）=====
+const STAGES=[["原始屋況","now"],["拆除","pend"],["水電","pend"],["泥作","pend"],["油漆","pend"],["完工","pend"]];
+document.getElementById('steps').innerHTML=STAGES.map(([n,s])=>
+ `<div class="step ${s==='done'?'done':s==='now'?'now':''}"><div class="bar"></div>${n}</div>`).join('');
+
+// ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
+// 要更新進度：改每筆的 st 即可（pend→order→ship→done）
+const BUY=[
+ {g:"IKEA",n:"LINNMON/ADILS 書桌 100x60",p:899,st:"pend",ic:"🪑"},
+ {g:"IKEA",n:"HAUGA 折疊桌 樺木",p:2999,st:"pend",ic:"🪑"},
+ {g:"IKEA",n:"KALLAX 層架（電視櫃）147x59",p:2999,st:"pend",ic:"📺"},
+ {g:"IKEA",n:"BAGGEBO 金屬層架 白",p:599,st:"pend",ic:"🗄"},
+ {g:"IKEA",n:"KLEPPSTAD 鞋櫃/收納櫃",p:2499,st:"pend",ic:"🗄"},
+ {g:"IKEA",n:"KLEPPSTAD 三門衣櫃",p:3199,st:"pend",ic:"🚪"},
+ {g:"IKEA",n:"HÖVOLM 6勾掛勾架",p:399,st:"pend",ic:"🪝"},
+ {g:"IKEA",n:"NISSEDAL 鏡子 40x150",p:1499,st:"pend",ic:"🪞"},
+ {g:"IKEA",n:"SOLKLINT 桌燈 28cm",p:549,st:"pend",ic:"💡"},
+ {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄"},
+ {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟"},
+ {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑"},
+ {g:"家具",n:"床組（雙人床架＋床墊）",p:8000,st:"pend",ic:"🛏"},
+ {g:"家具",n:"單椅 ×3",p:4500,st:"pend",ic:"🪑"},
+ {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺"},
+ {g:"Momo",n:"only 10KG 洗脫烘洗衣機",p:11880,st:"pend",ic:"🧺"},
+ {g:"Momo",n:"Pioneer 118L 雙門冰箱",p:6499,st:"pend",ic:"❄️"},
+ {g:"Momo",n:"HERAN 20L 微波爐",p:1548,st:"pend",ic:"🍲"},
+ {g:"Momo",n:"小米 電水壺 2 Lite",p:550,st:"pend",ic:"🫖"},
+ {g:"Momo",n:"Kolin 手持吸塵器",p:650,st:"pend",ic:"🧹"},
+ {g:"Momo",n:"TZUMii 廚房收納櫃",p:1766,st:"pend",ic:"🗄"},
+];
+const LBL={pend:["待下單","b-pend"],order:["已下單","b-order"],ship:["運送中","b-ship"],done:["已到貨","b-done"]};
+document.getElementById('buygrid').innerHTML=
+ '<div class="grid">'+BUY.map(x=>{const[t,c]=LBL[x.st];return`
+ <div class="item"><div class="thumb">${x.ic}</div><div class="ip">
+ <div><span class="tag">${x.g}</span></div>
+ <div class="nm">${x.n}</div><div class="pr">NT$ ${x.p.toLocaleString()}</div>
+ <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
+const done=BUY.filter(x=>x.st==='done').length;
+document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
+
+// ===== tab =====
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
