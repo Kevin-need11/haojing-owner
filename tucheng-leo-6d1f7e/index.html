@@ -122,7 +122,7 @@ section.on{display:block}
   <section id="site">
     <div class="h2"><span class="dot"></span>現場進度 ・ 施工照片</div>
     <div class="zone-label">平面圖</div>
-    <div id="siteplan" class="card"><img src="assets/floorplan.jpg" alt="平面圖"></div>
+    <div id="siteplan" class="card"></div>
     <div class="zone-label">施工照片（點階段查看）</div>
     <div class="steps" id="steps"></div>
     <div id="stagephotos"></div>
@@ -178,10 +178,16 @@ function renderStagePhotos(){
 // ===== 圖面（固定欄位 × 命名規則：每種圖面一格，照檔名規則自動吃案夾填入，沒上傳顯示待上傳）=====
 // 命名規則(檔名含關鍵字→欄位)：平面/隔間/配置→平面配置圖·水電/插座/迴路→水電圖·燈→燈具圖·輕鋼架/天花→天花圖·油漆→油漆圖·地板/地坪→地板圖
 const PLAN_SLOTS=["平面配置圖","水電圖","燈具圖","天花圖","油漆圖","地板圖"];
-const PLAN_FALLBACK={"平面配置圖":"assets/floorplan.jpg"}; // 案夾沒對應檔時的預設圖
+const PLAN_FALLBACK={}; // 不用綠紅分區草稿當預設；沒圖就顯示待上傳
 fetch('site_plans.json').then(r=>r.json()).catch(()=>[]).then(plans=>{
  plans=plans||[];
  const by={}; plans.forEach(p=>{(by[p.cat]=by[p.cat]||[]).push(p)});
+ // 現場照片頁頂的平面圖＝用乾淨的平面配置圖（不是地板分區草稿）
+ const sp=document.getElementById('siteplan');
+ if(sp){ const pc=by["平面配置圖"];
+  sp.innerHTML=(pc&&pc.length)?`<img src="${pc[0].f}" alt="平面圖" loading="lazy">`
+   :`<div class="ph"><div class="ic">📐</div><p>平面圖整理中</p></div>`;
+ }
  let html='';
  PLAN_SLOTS.forEach(cat=>{
   html+=`<div class="zone-label" style="margin-top:14px">${cat}</div>`;
