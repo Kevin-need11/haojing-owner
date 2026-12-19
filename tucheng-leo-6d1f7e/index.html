@@ -116,18 +116,18 @@ document.getElementById('steps').innerHTML=STAGES.map(([n,s])=>
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
 // 要更新進度：改每筆的 st 即可（pend→order→ship→done）
 const BUY=[
- {g:"IKEA",n:"LINNMON/ADILS 書桌 100x60",p:899,st:"pend",ic:"🪑"},
- {g:"IKEA",n:"HAUGA 折疊桌 樺木",p:2999,st:"pend",ic:"🪑"},
- {g:"IKEA",n:"KALLAX 層架（電視櫃）147x59",p:2999,st:"pend",ic:"📺"},
- {g:"IKEA",n:"BAGGEBO 金屬層架 白",p:599,st:"pend",ic:"🗄"},
- {g:"IKEA",n:"KLEPPSTAD 鞋櫃/收納櫃",p:2499,st:"pend",ic:"🗄"},
- {g:"IKEA",n:"KLEPPSTAD 三門衣櫃",p:3199,st:"pend",ic:"🚪"},
- {g:"IKEA",n:"HÖVOLM 6勾掛勾架",p:399,st:"pend",ic:"🪝"},
- {g:"IKEA",n:"NISSEDAL 鏡子 40x150",p:1499,st:"pend",ic:"🪞"},
- {g:"IKEA",n:"SOLKLINT 桌燈 28cm",p:549,st:"pend",ic:"💡"},
- {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄"},
+ {g:"IKEA",n:"LINNMON/ADILS 書桌 100x60",p:899,st:"pend",ic:"🪑",im:"assets/furniture/ik01_linnmon.jpg"},
+ {g:"IKEA",n:"NORDEN 折疊桌 樺木",p:2999,st:"pend",ic:"🪑",im:"assets/furniture/ik02_norden.jpg"},
+ {g:"IKEA",n:"KALLAX 層架（電視櫃）147x59",p:2999,st:"pend",ic:"📺",im:"assets/furniture/ik03_kallax.jpg"},
+ {g:"IKEA",n:"BAGGEBO 金屬層架 白",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik04_baggebo.jpg"},
+ {g:"IKEA",n:"KLEPPSTAD 收納櫃",p:2499,st:"pend",ic:"🗄",im:"assets/furniture/ik05_kleppstad_shoe.jpg"},
+ {g:"IKEA",n:"KLEPPSTAD 三門衣櫃",p:3199,st:"pend",ic:"🚪",im:"assets/furniture/ik06_kleppstad_wd.jpg"},
+ {g:"IKEA",n:"HÖVOLM 6勾掛勾架",p:399,st:"pend",ic:"🪝",im:"assets/furniture/ik07_hovolm.jpg"},
+ {g:"IKEA",n:"NISSEDAL 鏡子 40x150",p:1499,st:"pend",ic:"🪞",im:"assets/furniture/ik08_nissedal.jpg"},
+ {g:"IKEA",n:"SOLKLINT 桌燈 28cm",p:549,st:"pend",ic:"💡",im:"assets/furniture/ik09_solklint.jpg"},
+ {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik10_brogrund.jpg"},
  {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟"},
- {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑"},
+ {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑",im:"assets/furniture/ik11_lack.jpg"},
  {g:"家具",n:"床組（雙人床架＋床墊）",p:8000,st:"pend",ic:"🛏"},
  {g:"家具",n:"單椅 ×3",p:4500,st:"pend",ic:"🪑"},
  {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺"},
@@ -141,7 +141,7 @@ const BUY=[
 const LBL={pend:["待下單","b-pend"],order:["已下單","b-order"],ship:["運送中","b-ship"],done:["已到貨","b-done"]};
 document.getElementById('buygrid').innerHTML=
  '<div class="grid">'+BUY.map(x=>{const[t,c]=LBL[x.st];return`
- <div class="item"><div class="thumb">${x.ic}</div><div class="ip">
+ <div class="item"><div class="thumb">${x.im?`<img src="${x.im}" alt="${x.n}" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:8px;background:#fff">`:x.ic}</div><div class="ip">
  <div><span class="tag">${x.g}</span></div>
  <div class="nm">${x.n}</div><div class="pr">NT$ ${x.p.toLocaleString()}</div>
  <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
