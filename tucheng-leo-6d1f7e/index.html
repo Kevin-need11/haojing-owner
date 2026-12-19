@@ -115,32 +115,43 @@ section.on{display:block}
 </main>
 
 <script>
-// ===== 現場六階段（status: done已完成 / now進行中 / pend未開始；photos=該階段照片檔路徑）=====
-// 更新進度：改 st；上照片：把檔名加進 photos 陣列（放 assets/site/）
+// ===== 現場六階段（走A：吃 Drive 案夾照片 site_photos.json；bucket 對應子夾 原始屋況/施工中/完工）=====
+// 照片來源＝師傅上傳到該案 Drive 案夾(03原始屋況/04施工進度/05完工)，排程 _owner_photo_sync.py 自動同步
 const STAGES=[
- {n:"原始屋況",st:"now",photos:[]},
- {n:"拆除",st:"pend",photos:[]},
- {n:"水電",st:"pend",photos:[]},
- {n:"泥作",st:"pend",photos:[]},
- {n:"油漆",st:"pend",photos:[]},
- {n:"完工",st:"pend",photos:[]},
+ {n:"原始屋況",bucket:"原始屋況"},
+ {n:"拆除",bucket:"施工中"},
+ {n:"水電",bucket:"施工中"},
+ {n:"泥作",bucket:"施工中"},
+ {n:"油漆",bucket:"施工中"},
+ {n:"完工",bucket:"完工"},
 ];
-let curStage=0;
+let curStage=0, ALLPHOTOS=[];
+function stState(s){ // 有照片的 bucket→done，最後一個有照片的→now
+ const has=ALLPHOTOS.some(p=>p.stage===s.bucket);
+ return has?'done':'pend';
+}
 function renderStages(){
- document.getElementById('steps').innerHTML=STAGES.map((s,i)=>
-  `<div class="step ${s.st==='done'?'done':s.st==='now'?'now':''} ${i===curStage?'sel':''}" data-i="${i}"><div class="bar"></div>${s.n}</div>`).join('');
+ // 找目前進度（最後一個有照片的階段）當 now
+ let last=-1; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;});
+ document.getElementById('steps').innerHTML=STAGES.map((s,i)=>{
+  let cls=stState(s); if(i===last)cls='now';
+  return `<div class="step ${cls==='done'?'done':cls==='now'?'now':''} ${i===curStage?'sel':''}" data-i="${i}"><div class="bar"></div>${s.n}</div>`;
+ }).join('');
  document.querySelectorAll('#steps .step').forEach(el=>el.onclick=()=>{curStage=+el.dataset.i;renderStages();renderStagePhotos();});
 }
 function renderStagePhotos(){
- const s=STAGES[curStage];
- const box=document.getElementById('stagephotos');
- if(s.photos.length){
-  box.innerHTML='<div class="grid">'+s.photos.map(p=>`<div class="card"><img src="${p}" alt="${s.n}" loading="lazy"></div>`).join('')+'</div>';
+ const s=STAGES[curStage], box=document.getElementById('stagephotos');
+ const ph=ALLPHOTOS.filter(p=>p.stage===s.bucket);
+ if(ph.length){
+  box.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${s.bucket}照片 ${ph.length} 張</div><div class="grid">`+
+   ph.map(p=>`<div class="card"><img src="${p.f}" alt="${s.n}" loading="lazy"></div>`).join('')+'</div>';
  }else{
-  box.innerHTML=`<div class="ph"><div class="ic">📷</div><p>「${s.n}」階段照片施工後上傳</p><p style="font-size:12px;margin-top:6px">師傅現場拍照即自動歸到這個階段</p></div>`;
+  box.innerHTML=`<div class="ph"><div class="ic">📷</div><p>「${s.n}」階段照片施工後上傳</p><p style="font-size:12px;margin-top:6px">師傅拍照丟進案場資料夾即自動顯示</p></div>`;
  }
 }
-renderStages();renderStagePhotos();
+fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
+ let last=0; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;}); curStage=last;
+ renderStages();renderStagePhotos();}).catch(()=>{renderStages();renderStagePhotos();});
 
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
 // 要更新進度：改每筆的 st 即可（pend→order→ship→done）
