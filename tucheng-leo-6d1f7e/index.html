@@ -8,7 +8,8 @@
 :root{--blue:#2b6cb0;--blue-d:#1a4a7a;--bg:#f4f7fb;--card:#fff;--ink:#1f2d3d;--muted:#5c6b7a;--line:#e3eaf2;
 --ok:#237a4b;--wait:#8a6d00;--pend:#5e6e7e;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+html{touch-action:manipulation}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;touch-action:manipulation}
 header{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;padding:22px 18px 18px}
 .brand{font-size:13px;letter-spacing:3px;opacity:.85}
 h1{font-size:20px;margin-top:4px;font-weight:700}
@@ -77,6 +78,16 @@ main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
 </style>
 </head>
 <body>
+<script>
+// 鎖定整頁縮放（iOS Safari 無視 user-scalable，需擋 gesture 事件＋雙指 touchmove）
+['gesturestart','gesturechange','gestureend'].forEach(function(ev){
+  document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});
+});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+// 擋 iOS 連點兩下放大
+var _lastTouch=0;
+document.addEventListener('touchend',function(e){var now=Date.now();if(now-_lastTouch<=320)e.preventDefault();_lastTouch=now;},{passive:false});
+</script>
 <header>
   <div class="brand">好 厝 HAOJING</div>
   <h1>土城裕民路套房翻新</h1>
