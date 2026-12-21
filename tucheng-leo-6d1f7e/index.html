@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>好厝 ｜ 土城裕民路套房翻新・業主專案系統</title>
 <style>
 :root{--blue:#2b6cb0;--blue-d:#1a4a7a;--bg:#f4f7fb;--card:#fff;--ink:#1f2d3d;--muted:#5c6b7a;--line:#e3eaf2;
@@ -27,9 +27,9 @@ section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(31,45,61,.04)}
 .card img{width:100%;display:block}
 main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
-#lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,22,.93);align-items:center;justify-content:center;overflow:auto;padding:16px;text-align:center}
-#lb img{max-width:95vw;max-height:92vh;object-fit:contain;cursor:zoom-in;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#lb img.zoom{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+#lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,22,.94);align-items:center;justify-content:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+#lbimg{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);transform-origin:center center;will-change:transform;cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#lbimg.zoom{cursor:grab}
 #lbx{position:fixed;top:10px;right:18px;color:#fff;font-size:36px;cursor:pointer;z-index:10000;line-height:1;font-family:sans-serif}
 #lbhint{position:fixed;bottom:12px;left:0;right:0;color:rgba(255,255,255,.88);font-size:12px;text-align:center;z-index:10000;pointer-events:none}
 .pad{padding:14px}
@@ -295,22 +295,36 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
  window.scrollTo({top:0,behavior:'smooth'});
 });
-
-// ===== 照片點擊放大（燈箱）=====
-var lbZoom=false;
-function lbOpen(src){var lb=document.getElementById('lb'),im=document.getElementById('lbimg');im.src=src;lbZoom=false;im.className='';lb.style.display='flex';document.body.style.overflow='hidden';}
-function lbClose(){document.getElementById('lb').style.display='none';document.body.style.overflow='';}
-function lbToggle(e){e.stopPropagation();var im=document.getElementById('lbimg');lbZoom=!lbZoom;im.className=lbZoom?'zoom':'';document.getElementById('lb').scrollTop=0;document.getElementById('lb').scrollLeft=0;}
-document.addEventListener('click',function(e){
-  if(e.target.tagName==='IMG'&&e.target.closest('main')&&e.target.id!=='lbimg'){lbOpen(e.target.currentSrc||e.target.src);}
-});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lbClose();});
 </script>
 
-<div id="lb" onclick="if(event.target.id==='lb')lbClose()">
+<div id="lb">
   <span id="lbx" onclick="lbClose()">×</span>
-  <img id="lbimg" alt="放大檢視" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onclick="lbToggle(event)">
-  <div id="lbhint">點圖片放大到原圖／再點縮回　·　空白處或 × 關閉</div>
+  <img id="lbimg" alt="放大檢視" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <div id="lbhint">點照片放大／可拖動看細節　·　再點縮回　·　空白處或 × 關閉</div>
 </div>
+
+<script>
+// ===== 照片點擊放大（燈箱）：網頁鎖定、只縮放照片本身 =====
+(function(){
+  var lb=document.getElementById('lb'), im=document.getElementById('lbimg');
+  var st={sc:1,tx:0,ty:0,nat:1,down:false,moved:false,px:0,py:0,sx:0,sy:0};
+  function apply(){im.style.transform='translate('+st.tx+'px,'+st.ty+'px) scale('+st.sc+')';}
+  window.lbOpen=function(src){st={sc:1,tx:0,ty:0,nat:1,down:false,moved:false,px:0,py:0,sx:0,sy:0};
+    im.classList.remove('zoom');im.src=src;im.onload=function(){st.nat=im.naturalWidth||1;};apply();
+    lb.style.display='flex';document.body.style.overflow='hidden';};
+  window.lbClose=function(){lb.style.display='none';document.body.style.overflow='';};
+  function toggleZoom(){
+    if(st.sc===1){var w=im.getBoundingClientRect().width||1; var f=st.nat/w; st.sc=Math.max(2,Math.min(5,f||2.5)); im.classList.add('zoom');}
+    else{st.sc=1;st.tx=0;st.ty=0;im.classList.remove('zoom');}
+    apply();
+  }
+  im.addEventListener('pointerdown',function(e){st.down=true;st.moved=false;st.px=e.clientX;st.py=e.clientY;st.sx=st.tx;st.sy=st.ty;try{im.setPointerCapture(e.pointerId);}catch(_){}});
+  im.addEventListener('pointermove',function(e){if(!st.down)return;var dx=e.clientX-st.px,dy=e.clientY-st.py;if(Math.abs(dx)+Math.abs(dy)>5)st.moved=true;if(st.sc>1){st.tx=st.sx+dx;st.ty=st.sy+dy;apply();}});
+  im.addEventListener('pointerup',function(e){e.stopPropagation();st.down=false;if(!st.moved)toggleZoom();});
+  lb.addEventListener('click',function(e){if(e.target===lb)lbClose();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lbClose();});
+  document.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&e.target.closest('main')&&e.target.id!=='lbimg'){lbOpen(e.target.currentSrc||e.target.src);}});
+})();
+</script>
 </body>
 </html>
