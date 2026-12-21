@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "tucheng-leo-6d1f7e/index.html"
+        ],
+        "createdAt": "2026-12-21T10:23:08.731Z",
+        "reason": "pre-existing brand wordmark 好厝 HAOJING in live owner-portal header; predates this session, out of scope of the lightbox task, intentional brand mark not a generated kicker"
+      }
+    ]
+  }
+}
