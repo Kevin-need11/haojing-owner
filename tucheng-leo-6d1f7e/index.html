@@ -26,6 +26,12 @@ section.on{display:block}
 .h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(31,45,61,.04)}
 .card img{width:100%;display:block}
+main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
+#lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,22,.93);align-items:center;justify-content:center;overflow:auto;padding:16px;text-align:center}
+#lb img{max-width:95vw;max-height:92vh;object-fit:contain;cursor:zoom-in;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb img.zoom{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+#lbx{position:fixed;top:10px;right:18px;color:#fff;font-size:36px;cursor:pointer;z-index:10000;line-height:1;font-family:sans-serif}
+#lbhint{position:fixed;bottom:12px;left:0;right:0;color:rgba(255,255,255,.88);font-size:12px;text-align:center;z-index:10000;pointer-events:none}
 .pad{padding:14px}
 .total{background:var(--blue);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
 .total .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;opacity:.92}
@@ -60,7 +66,7 @@ section.on{display:block}
 .g-bar{position:absolute;top:3px;height:20px;border-radius:5px;display:flex;align-items:center;padding:0 7px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden}
 .g-eng{background:var(--blue)} .g-buy{background:#8a5a10} .g-clean{background:var(--ok)}
 .g-done{opacity:.55}
-.g-today{position:absolute;top:0;width:2px;background:#e23b3b;z-index:5}
+.g-today{position:absolute;top:0;width:2px;background:#c62828;z-index:5}
 .g-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:10px 0 4px}
 .g-legend b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .g-list{margin-top:14px}
@@ -111,7 +117,7 @@ section.on{display:block}
   <section id="gantt">
     <div class="h2"><span class="dot"></span>工程排程 ・ 預計時程</div>
     <div class="note" id="g-sub" style="margin:0 0 12px">開工日與各工種進場日，業主一眼看懂整個工程怎麼走。</div>
-    <div class="g-legend"><span><b class="g-eng"></b>工程</span><span><b class="g-clean"></b>清潔</span><span><b class="g-buy"></b>採購/進場</span><span style="color:#e23b3b">│ 今天</span></div>
+    <div class="g-legend"><span><b class="g-eng"></b>工程</span><span><b class="g-clean"></b>清潔</span><span><b class="g-buy"></b>採購/進場</span><span style="color:#c62828">│ 今天</span></div>
     <div id="ganttchart"></div>
     <div class="g-list" id="ganttlist"></div>
     <div class="note">※ 此為預計時程，實際以現場進度為準，有調整會即時更新。</div>
@@ -289,6 +295,22 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
  window.scrollTo({top:0,behavior:'smooth'});
 });
+
+// ===== 照片點擊放大（燈箱）=====
+var lbZoom=false;
+function lbOpen(src){var lb=document.getElementById('lb'),im=document.getElementById('lbimg');im.src=src;lbZoom=false;im.className='';lb.style.display='flex';document.body.style.overflow='hidden';}
+function lbClose(){document.getElementById('lb').style.display='none';document.body.style.overflow='';}
+function lbToggle(e){e.stopPropagation();var im=document.getElementById('lbimg');lbZoom=!lbZoom;im.className=lbZoom?'zoom':'';document.getElementById('lb').scrollTop=0;document.getElementById('lb').scrollLeft=0;}
+document.addEventListener('click',function(e){
+  if(e.target.tagName==='IMG'&&e.target.closest('main')&&e.target.id!=='lbimg'){lbOpen(e.target.currentSrc||e.target.src);}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lbClose();});
 </script>
+
+<div id="lb" onclick="if(event.target.id==='lb')lbClose()">
+  <span id="lbx" onclick="lbClose()">×</span>
+  <img id="lbimg" alt="放大檢視" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onclick="lbToggle(event)">
+  <div id="lbhint">點圖片放大到原圖／再點縮回　·　空白處或 × 關閉</div>
+</div>
 </body>
 </html>
