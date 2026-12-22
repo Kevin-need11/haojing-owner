@@ -55,6 +55,8 @@ main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
 .item .pr{font-size:14px;color:var(--blue);font-weight:700;margin-top:4px}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:7px}
 .b-pend{background:#eef1f4;color:var(--pend)} .b-order{background:#fff6da;color:var(--wait)} .b-ship{background:#e3f0ff;color:var(--blue)} .b-done{background:#e4f6ec;color:var(--ok)}
+.buylink{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:9px;border:1px solid var(--blue);border-radius:8px;color:var(--blue);font-size:13px;font-weight:700;text-decoration:none}
+.buylink.none{border:1px dashed var(--line);color:var(--muted);font-weight:400}
 .tag{display:inline-block;font-size:11px;background:#eef3f9;color:var(--blue);padding:2px 8px;border-radius:6px;margin-right:6px}
 .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
 .g-head{display:flex;font-size:11px;color:var(--muted);margin-bottom:6px}
@@ -245,28 +247,29 @@ fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
 
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
 // 要更新進度：改每筆的 st 即可（pend→order→ship→done）
+// u＝商品頁網址（有填才會出現「看商品」）
 const BUY=[
- {g:"IKEA",n:"LINNMON/ADILS 書桌 100x60",p:899,st:"pend",ic:"🪑",im:"assets/furniture/ik01_linnmon.jpg"},
- {g:"IKEA",n:"HAUGA 折疊桌 樺木",p:2999,st:"pend",ic:"🪑",im:"assets/furniture/ik02_hauga.jpg"},
- {g:"IKEA",n:"KALLAX 層架組合附底架（電視櫃）染白橡木紋/白色 147x59",p:2999,st:"pend",ic:"📺",im:"assets/furniture/ik03_kallax.jpg"},
- {g:"IKEA",n:"BAGGEBO 金屬層架 白",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik04_baggebo.jpg"},
- {g:"IKEA",n:"KLEPPSTAD 收納櫃",p:2499,st:"pend",ic:"🗄",im:"assets/furniture/ik05_kleppstad_shoe.jpg"},
- {g:"IKEA",n:"KLEPPSTAD 三門衣櫃",p:3199,st:"pend",ic:"🚪",im:"assets/furniture/ik06_kleppstad_wd.jpg"},
- {g:"IKEA",n:"HÖVOLM 6勾掛勾架",p:399,st:"pend",ic:"🪝",im:"assets/furniture/ik07_hovolm.jpg"},
- {g:"IKEA",n:"NISSEDAL 鏡子 40x150",p:1499,st:"pend",ic:"🪞",im:"assets/furniture/ik08_nissedal.jpg"},
- {g:"IKEA",n:"SOLKLINT 桌燈 28cm",p:549,st:"pend",ic:"💡",im:"assets/furniture/ik09_solklint.jpg"},
- {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik10_brogrund.jpg"},
- {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟",im:"assets/furniture/ik12_framfusig.jpg"},
- {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑",im:"assets/furniture/ik11_lack.jpg"},
+ {g:"IKEA",n:"LINNMON/ADILS 書桌 100x60",p:899,st:"pend",ic:"🪑",im:"assets/furniture/ik01_linnmon.jpg",u:"https://www.ikea.com.tw/zh/products/home-workspace/home-desks/linnmon-adils-spr-59416337"},
+ {g:"IKEA",n:"HAUGA 折疊桌 樺木",p:2999,st:"pend",ic:"🪑",im:"assets/furniture/ik02_hauga.jpg",u:"https://www.ikea.com.tw/zh/products/dining-tables/tables/hauga-art-80585998"},
+ {g:"IKEA",n:"KALLAX 層架組合附底架（電視櫃）染白橡木紋/白色 147x59",p:2999,st:"pend",ic:"📺",im:"assets/furniture/ik03_kallax.jpg",u:"https://www.ikea.com.tw/zh/products/cabinets/open-storage/kallax-spr-69443986"},
+ {g:"IKEA",n:"BAGGEBO 金屬層架 白",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik04_baggebo.jpg",u:"https://www.ikea.com.tw/zh/products/cabinets/open-storage/baggebo-art-60483873"},
+ {g:"IKEA",n:"KLEPPSTAD 收納櫃",p:2499,st:"pend",ic:"🗄",im:"assets/furniture/ik05_kleppstad_shoe.jpg",u:"https://www.ikea.com.tw/zh/products/chests-and-other-furniture/hallway-furniture/kleppstad-art-90508914"},
+ {g:"IKEA",n:"KLEPPSTAD 三門衣櫃",p:3199,st:"pend",ic:"🚪",im:"assets/furniture/ik06_kleppstad_wd.jpg",u:"https://www.ikea.com.tw/zh/products/wardrobes/solitaire-wardrobes/kleppstad-art-80441759"},
+ {g:"IKEA",n:"HÖVOLM 6勾掛勾架",p:399,st:"pend",ic:"🪝",im:"assets/furniture/ik07_hovolm.jpg",u:"https://www.ikea.com.tw/zh/products/wall-organisers/hooks/hovolm-art-90500060"},
+ {g:"IKEA",n:"NISSEDAL 鏡子 40x150",p:1499,st:"pend",ic:"🪞",im:"assets/furniture/ik08_nissedal.jpg",u:"https://www.ikea.com.tw/zh/products/wall-decoration/mirrors/nissedal-art-20552769"},
+ {g:"IKEA",n:"SOLKLINT 桌燈 28cm",p:549,st:"pend",ic:"💡",im:"assets/furniture/ik09_solklint.jpg",u:"https://www.ikea.com.tw/zh/products/luminaires/table-lamps/solklint-art-60464285"},
+ {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik10_brogrund.jpg",u:"https://www.ikea.com.tw/zh/products/bathroom-accessories/bathroom-shower-and-toilet-solutions/brogrund-art-60408987"},
+ {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟",im:"assets/furniture/ik12_framfusig.jpg",u:"https://www.ikea.com.tw/zh/products/window-solutions/curtain-rods-rails-and-accessories/framfusig-art-20489532"},
+ {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑",im:"assets/furniture/ik11_lack.jpg",u:"https://www.ikea.com.tw/zh/products/sofa-tables/sofa-tables-and-side-tables/lack-art-10514792"},
  {g:"家具",n:"床組（雙人床架＋床墊）",p:8000,st:"pend",ic:"🛏"},
  {g:"家具",n:"單椅 ×3",p:4500,st:"pend",ic:"🪑"},
- {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺",im:"assets/furniture/mo_tv.jpg"},
- {g:"Momo",n:"only 10KG 洗脫烘洗衣機",p:11880,st:"pend",ic:"🧺",im:"assets/furniture/mo_washer.jpg"},
- {g:"Momo",n:"Pioneer 118L 雙門冰箱",p:6499,st:"pend",ic:"❄️",im:"assets/furniture/mo_fridge.jpg"},
- {g:"Momo",n:"HERAN 20L 微波爐",p:1548,st:"pend",ic:"🍲",im:"assets/furniture/mo_micro.jpg"},
- {g:"Momo",n:"小米 電水壺 2 Lite",p:550,st:"pend",ic:"🫖",im:"assets/furniture/mo_kettle.jpg"},
- {g:"Momo",n:"Kolin 手持吸塵器",p:650,st:"pend",ic:"🧹",im:"assets/furniture/mo_vacuum.jpg"},
- {g:"Momo",n:"TZUMii 140 二格雙門廚房收納櫃",p:1766,st:"pend",ic:"🗄",im:"assets/furniture/mo_cabinet.jpg"},
+ {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺",im:"assets/furniture/mo_tv.jpg",u:"https://www.momoshop.com.tw/product/15394082"},
+ {g:"Momo",n:"only 10KG 洗脫烘洗衣機",p:11880,st:"pend",ic:"🧺",im:"assets/furniture/mo_washer.jpg",u:"https://www.momoshop.com.tw/product/12580229"},
+ {g:"Momo",n:"Pioneer 118L 雙門冰箱",p:6499,st:"pend",ic:"❄️",im:"assets/furniture/mo_fridge.jpg",u:"https://www.momoshop.com.tw/TP/TP0005887/goodsDetail/TP00058870000040"},
+ {g:"Momo",n:"HERAN 20L 微波爐",p:1548,st:"pend",ic:"🍲",im:"assets/furniture/mo_micro.jpg",u:"https://www.momoshop.com.tw/product/14896570"},
+ {g:"Momo",n:"小米 電水壺 2 Lite",p:550,st:"pend",ic:"🫖",im:"assets/furniture/mo_kettle.jpg",u:"https://www.momoshop.com.tw/product/13424173"},
+ {g:"Momo",n:"Kolin 手持吸塵器",p:650,st:"pend",ic:"🧹",im:"assets/furniture/mo_vacuum.jpg",u:"https://www.momoshop.com.tw/product/13564449"},
+ {g:"Momo",n:"TZUMii 140 二格雙門廚房收納櫃",p:1766,st:"pend",ic:"🗄",im:"assets/furniture/mo_cabinet.jpg",u:"https://www.momoshop.com.tw/product/14648762"},
 ];
 const LBL={pend:["待下單","b-pend"],order:["已下單","b-order"],ship:["運送中","b-ship"],done:["已到貨","b-done"]};
 document.getElementById('buygrid').innerHTML=
@@ -274,7 +277,8 @@ document.getElementById('buygrid').innerHTML=
  <div class="item"><div class="thumb">${x.im?`<img src="${x.im}" alt="${x.n}" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:8px;background:#fff">`:x.ic}</div><div class="ip">
  <div><span class="tag">${x.g}</span></div>
  <div class="nm">${x.n}</div><div class="pr">NT$ ${x.p.toLocaleString()}</div>
- <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
+ <span class="badge ${c}">${t}</span>
+ ${x.u?`<a class="buylink" href="${x.u}" target="_blank" rel="noopener">看商品 ↗</a>`:`<span class="buylink none">尚未選定商品</span>`}</div></div>`}).join('')+'</div>';
 const done=BUY.filter(x=>x.st==='done').length;
 document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
 
