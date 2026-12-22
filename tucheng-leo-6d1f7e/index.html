@@ -34,6 +34,15 @@ main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
 #lbx{position:fixed;top:10px;right:18px;color:#fff;font-size:36px;cursor:pointer;z-index:10000;line-height:1;font-family:sans-serif}
 #lbhint{position:fixed;bottom:12px;left:0;right:0;color:rgba(255,255,255,.88);font-size:12px;text-align:center;z-index:10000;pointer-events:none}
 .pad{padding:14px}
+.dn{padding:12px}
+.dn .t{font-size:15px;font-weight:700}
+.dn .t b{color:var(--blue);margin-right:8px}
+.dn .hint{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.dn .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dn .cap{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.dn img,.dn .slot{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.dn.v img,.dn.v .slot{aspect-ratio:3/4}
+.dn .slot{border:2px dashed #b9c8d8;background:#fbfdff;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.5}
 .pay{padding:16px;border:2px solid var(--blue)}
 .payh{font-size:16px;font-weight:700;margin-bottom:8px}
 .payr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -114,6 +123,7 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
   <button data-t="plan">空間規劃</button>
   <button data-t="gantt">排程</button>
   <button data-t="site">現場照片</button>
+  <button data-t="done">完工照片</button>
   <button data-t="buy">採購家具</button>
   <button data-t="docs">發票保固</button>
 </nav>
@@ -185,6 +195,14 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     <div class="steps" id="steps"></div>
     <div id="stagephotos"></div>
     <div class="note">※ 每個階段的現場照片會自動分門別類上傳，您隨時登入即可看到最新進度。</div>
+  </section>
+
+  <!-- 完工照片 -->
+  <section id="done">
+    <div class="h2"><span class="dot"></span>完工照片 ・ 前後對照</div>
+    <div class="sum"><span>拍攝進度</span><span id="donesum"></span></div>
+    <div id="donebox"></div>
+    <div class="note">拍攝方式：點左邊原本的照片放大，站到同一個位置、用同樣的角度和直橫方向拍。照片依編號放到對應的格子。</div>
   </section>
 
   <!-- 採購家具 -->
@@ -271,7 +289,36 @@ fetch('site_plans.json').then(r=>r.json()).catch(()=>[]).then(plans=>{
  document.getElementById('plansbox').innerHTML=html;
 });
 
-fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
+// ===== 完工照片：左原本、右完工；完工照依檔名開頭編號(n)對到格子 =====
+const SHOTS=[
+ {f:"assets/site/1uLpC62eF4mMvRRV.jpg",n:"從大門往室內看",h:"站在大門口，正對落地窗"},
+ {f:"assets/site/1-OD_fj-9x1HpBf5.jpg",n:"鞋櫃與電器櫃那面牆",h:"站在玄關，正對牆面平視拍"},
+ {f:"assets/site/1v7r3lw3qoeG55lW.jpg",n:"浴室門那面牆",h:"正對浴室門，浴室門打開"},
+ {f:"assets/site/1wgFeFmnuD8ypeGb.jpg",n:"從室內往大門看",h:"站在室內與玄關交界，大門放中間"},
+ {f:"assets/site/1Wl7EG1_52gpmXH-.jpg",n:"落地窗那面",h:"站在餐桌旁，正對落地窗"},
+ {f:"assets/site/1XvDGYtSRVxbAVdI.jpg",n:"床頭那面牆",h:"站在電視櫃旁，床放右邊"},
+ {f:"assets/site/1NqRTyHFNdOy_N1G.jpg",n:"從落地窗往大門看",h:"背對落地窗，把整間拍進去"},
+ {f:"assets/site/1sW2wMCy5MRf_8_-.jpg",n:"電視櫃那面牆",h:"站在床邊，正對牆面"},
+ {f:"assets/site/1YfazYaJl2Xh5MDy.jpg",n:"浴室全景",h:"站在浴室門口，馬桶放中間"},
+ {f:"assets/site/1bQVWnf2_cFlUQV6.jpg",n:"浴室洗手台與馬桶",h:"手機拿直的拍",v:1},
+ {f:"assets/site/1hpNVlGj7VJcW-nx.jpg",n:"陽台（窗戶在左邊）",h:"站在陽台一端，順著長邊拍"},
+ {f:"assets/site/1Q9fOob_GrlCosZs.jpg",n:"陽台（窗戶在右邊）",h:"站到陽台另一端往回拍"},
+ {f:"assets/site/1DVVr1PsZtBEfgMh.jpg",n:"陽台窗戶",h:"正對窗戶平視拍"}
+];
+function renderDone(){
+ const fin=ALLPHOTOS.filter(p=>p.stage==='完工'), used=new Set(); let ok=0;
+ let h=SHOTS.map((s,i)=>{
+  const p=fin.find(x=>x.n===i+1); if(p){used.add(p);ok++;}
+  const no=String(i+1).padStart(2,'0');
+  return `<div class="card dn${s.v?' v':''}"><div class="t"><b>${no}</b>${s.n}</div><div class="hint">${s.h}</div><div class="two"><div><div class="cap">原本</div><img src="${s.f}" alt="${s.n} 原本" loading="lazy"></div><div><div class="cap">完工</div>${p?`<img src="${p.f}" alt="${s.n} 完工" loading="lazy">`:`<div class="slot">完工照<br>放這裡（${no}）</div>`}</div></div></div>`;
+ }).join('');
+ const rest=fin.filter(p=>!used.has(p));
+ if(rest.length)h+='<div class="zone-label">其他完工照片</div><div class="grid">'+rest.map(p=>`<div class="card"><img src="${p.f}" alt="完工" loading="lazy"></div>`).join('')+'</div>';
+ document.getElementById('donebox').innerHTML=h;
+ document.getElementById('donesum').textContent=`${ok} / ${SHOTS.length} 張`;
+}
+renderDone();
+fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];renderDone();
  let last=0; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;}); curStage=last;
  renderStages();renderStagePhotos();}).catch(()=>{renderStages();renderStagePhotos();});
 
