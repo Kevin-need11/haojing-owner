@@ -34,6 +34,17 @@ main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
 #lbx{position:fixed;top:10px;right:18px;color:#fff;font-size:36px;cursor:pointer;z-index:10000;line-height:1;font-family:sans-serif}
 #lbhint{position:fixed;bottom:12px;left:0;right:0;color:rgba(255,255,255,.88);font-size:12px;text-align:center;z-index:10000;pointer-events:none}
 .pad{padding:14px}
+.pay{padding:16px;border:2px solid var(--blue)}
+.payh{font-size:16px;font-weight:700;margin-bottom:8px}
+.payr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.payr b{font-size:17px;white-space:nowrap}
+.payr small{display:block;font-size:12px;color:var(--muted)}
+.payr.now b{font-size:22px;color:var(--blue)}
+.bank{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
+.bank div{display:flex;align-items:center;gap:10px;padding:4px 0}
+.bank span{color:var(--muted);flex:none}
+.bank .acct{font-size:16px;letter-spacing:.3px;white-space:nowrap}
+.bank button{margin-left:auto;flex:none;border:0;background:var(--blue);color:#fff;font-size:13px;font-weight:600;padding:9px 13px;border-radius:8px}
 .total{background:var(--blue);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
 .total .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;opacity:.92}
 .total .big{font-size:22px;font-weight:800;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:10px}
@@ -110,14 +121,25 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
 <main>
   <!-- 報價 -->
   <section id="quote" class="on">
+    <div class="card pay">
+      <div class="payh">付款資訊</div>
+      <div class="payr"><span>工程總金額（未稅）</span><b>NT$ 378,603</b></div>
+      <div class="payr now"><span>簽約訂金 30%<small>簽約後先匯這筆</small></span><b>NT$ 113,581</b></div>
+      <div class="payr"><span>尾款 70%<small>完工驗收後支付</small></span><b>NT$ 265,022</b></div>
+      <div class="bank">
+        <div><span>銀行</span><b>元大銀行（806）</b></div>
+        <div><span>戶名</span><b>林柏蒼</b></div>
+        <div><span>帳號</span><b class="acct">2100-2000-013698</b><button type="button" id="copyacct">複製</button></div>
+      </div>
+      <div class="note" style="margin-top:10px">※ 以上為未稅價，不含統一發票。匯款後請截圖傳給我們，方便核對入帳。</div>
+    </div>
     <div class="h2"><span class="dot"></span>工程報價單</div>
     <div class="total">
-      <div class="row"><span>工程款小計</span><span>NT$ 331,541</span></div>
-      <div class="row"><span>監工費 15%</span><span>NT$ 49,731</span></div>
-      <div class="row"><span>營業稅 5%</span><span>NT$ 19,064</span></div>
-      <div class="row big"><span>含稅總計</span><span>NT$ 400,336</span></div>
+      <div class="row"><span>工程款小計</span><span>NT$ 329,220</span></div>
+      <div class="row"><span>監工費 15%</span><span>NT$ 49,383</span></div>
+      <div class="row big"><span>總計（未稅）</span><span>NT$ 378,603</span></div>
     </div>
-    <div class="card"><img src="assets/報價v22.jpg" alt="報價單"></div>
+    <div class="card"><img src="assets/報價v24.jpg" alt="報價單"></div>
     <div class="note">※ 本報價有效期 30 天，實際以正式合約為準。軟裝家具另附逐項明細於「採購家具」分頁。</div>
   </section>
 
@@ -125,15 +147,15 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
   <section id="render">
     <div class="h2"><span class="dot"></span>完工示意圖</div>
     <div class="zone-label" style="margin-top:14px">臥室</div>
-    <div class="card"><img src="assets/render/bed.jpg" alt="臥室 床頭側全景" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭側全景</div></div>
-    <div class="card"><img src="assets/render/west.jpg?v=22" alt="臥室 電視櫃側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">電視櫃側</div></div>
-    <div class="card"><img src="assets/render/north.jpg" alt="臥室 落地窗側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">落地窗側</div></div>
-    <div class="card"><img src="assets/render/south.jpg?v=22" alt="臥室 衣櫃與玄關側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">衣櫃與玄關側</div></div>
+    <div class="card"><img src="assets/render/bed.jpg?v=24" alt="臥室 床頭側全景" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭側全景</div></div>
+    <div class="card"><img src="assets/render/west.jpg?v=24" alt="臥室 電視櫃側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">電視櫃側</div></div>
+    <div class="card"><img src="assets/render/north.jpg?v=24" alt="臥室 落地窗側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">落地窗側</div></div>
+    <div class="card"><img src="assets/render/south.jpg?v=24" alt="臥室 衣櫃與玄關側" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">衣櫃與玄關側</div></div>
     <div class="zone-label" style="margin-top:14px">玄關</div>
-    <div class="card"><img src="assets/render/entry-west.jpg" alt="玄關 鞋櫃與電器櫃" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">鞋櫃與電器櫃</div></div>
-    <div class="card"><img src="assets/render/entry-east.jpg" alt="玄關 浴室門與穿衣鏡" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">浴室門與穿衣鏡</div></div>
-    <div class="card"><img src="assets/render/entry-south.jpg" alt="玄關 大門" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">大門</div></div>
-    <div class="card"><img src="assets/render/entry-north.jpg?v=22" alt="玄關 從大門往室內看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從大門往室內看</div></div>
+    <div class="card"><img src="assets/render/entry-west.jpg?v=24" alt="玄關 鞋櫃與電器櫃" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">鞋櫃與電器櫃</div></div>
+    <div class="card"><img src="assets/render/entry-east.jpg?v=24" alt="玄關 浴室門與穿衣鏡" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">浴室門與穿衣鏡</div></div>
+    <div class="card"><img src="assets/render/entry-south.jpg?v=24" alt="玄關 大門" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">大門</div></div>
+    <div class="card"><img src="assets/render/entry-north.jpg?v=24" alt="玄關 從大門往室內看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從大門往室內看</div></div>
     <div class="note">※ 示意圖供參考，實際顏色、材質與尺寸以現場完工及確認的選樣為準。點圖可放大。為了看清楚每一面，部分圖省略了會擋住視線的家具。</div>
   </section>
 
@@ -270,6 +292,7 @@ const BUY=[
  {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟",im:"assets/furniture/ik12_framfusig.jpg",u:"https://www.ikea.com.tw/zh/products/window-solutions/curtain-rods-rails-and-accessories/framfusig-art-20489532"},
  {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑",im:"assets/furniture/ik11_lack.jpg",u:"https://www.ikea.com.tw/zh/products/sofa-tables/sofa-tables-and-side-tables/lack-art-10514792"},
  {g:"IKEA",n:"VINDKAST 餐桌吊燈 白色 50cm",p:1299,st:"pend",ic:"💡",im:"assets/furniture/ik13_vindkast.jpg",u:"https://www.ikea.com.tw/zh/products/luminaires/pendant-lamps/vindkast-art-80469121"},
+ {g:"IKEA",n:"SOLHETTA 吊燈燈泡 E27 暖白光",p:179,st:"pend",ic:"💡",u:"https://www.ikea.com.tw/zh/products/light-sources-and-smart-lighting/light-sources/solhetta-art-40591473"},
  {g:"家具",n:"床組（雙人床架＋床墊）",p:8000,st:"pend",ic:"🛏"},
  {g:"家具",n:"單椅 ×3",p:4500,st:"pend",ic:"🪑"},
  {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺",im:"assets/furniture/mo_tv.jpg",u:"https://www.momoshop.com.tw/product/15394082"},
@@ -343,6 +366,13 @@ fetch('site_docs.json').then(r=>r.json()).catch(()=>[]).then(docs=>{
    c.append(m,t);g.appendChild(c);});
  });
 });
+
+// ===== 複製匯款帳號 =====
+document.getElementById('copyacct').onclick=function(){
+ const b=this,t='21002000013698',ok=()=>{b.textContent='已複製';setTimeout(()=>b.textContent='複製',1800);};
+ const old=()=>{const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();ok();};
+ navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old();
+};
 
 // ===== tab =====
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
