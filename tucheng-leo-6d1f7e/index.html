@@ -375,41 +375,21 @@ const done=BUY.filter(x=>x.st==='done').length;
 document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
 
 // ===== 排程 甘特（開工日＋各工種進場日＋工期；草稿，待Kevin改日期確認）=====
-const START="2026-12-22"; // 開工日（暫定）
-const SCHEDULE=[
- {n:"拆除清運",s:0,d:2,t:"eng"},
- {n:"泥作",s:2,d:4,t:"eng"},
- {n:"水電",s:4,d:6,t:"eng"},
- {n:"天花輕鋼架",s:8,d:3,t:"eng"},
- {n:"油漆",s:11,d:4,t:"eng"},
- {n:"地板",s:15,d:3,t:"eng"},
- {n:"空調",s:16,d:2,t:"eng"},
- {n:"燈具",s:17,d:2,t:"eng"},
- {n:"設備安裝",s:18,d:2,t:"eng"},
- {n:"完工清潔",s:20,d:2,t:"clean"},
- {n:"家具採購進場",s:19,d:4,t:"buy"},
-];
+const SCHEDULE=[{"n": "拆除清運", "a": "2026-12-23", "b": "2026-12-25", "t": "eng"}, {"n": "水電", "a": "2026-12-28", "b": "2026-12-31", "t": "eng"}, {"n": "輕隔間", "a": "2026-12-29", "b": "2026-12-29", "t": "eng"}, {"n": "油漆", "a": "2026-12-31", "b": "2027-01-06", "t": "eng"}, {"n": "浴室泥作", "a": "2027-01-04", "b": "2027-01-06", "t": "eng"}, {"n": "清潔", "a": "2027-01-09", "b": "2027-01-09", "t": "clean"}, {"n": "地板（暫定）", "a": "2027-01-11", "b": "2027-01-11", "t": "eng"}, {"n": "家具進場", "a": "2027-01-12", "b": "2027-01-14", "t": "buy"}, {"n": "驗收", "a": "2027-01-15", "b": "2027-01-15", "t": "eng"}, {"n": "冷氣", "t": "eng"}];
 (function(){
- const start=new Date(START+"T00:00:00");
- const total=Math.max.apply(null,SCHEDULE.map(x=>x.s+x.d));
- const today=new Date(); const todayOff=(today-start)/86400000;
- const fmt=o=>{const dd=new Date(start.getTime()+o*86400000);return (dd.getMonth()+1)+"/"+dd.getDate();};
- let chart='';
- SCHEDULE.forEach(x=>{
-  const done=todayOff>=x.s+x.d;
-  chart+=`<div class="g-row"><div class="lab">${x.n}</div><div class="g-track">`+
-    `<div class="g-bar g-${x.t} ${done?'g-done':''}" style="left:${x.s/total*100}%;width:${x.d/total*100}%">${x.d}天</div>`+
-    `</div></div>`;
- });
- document.getElementById('ganttchart').innerHTML=chart;
- if(todayOff>=0&&todayOff<=total){
-  document.querySelectorAll('#ganttchart .g-track').forEach(tr=>{
-   const m=document.createElement('div');m.className='g-today';m.style.left=(todayOff/total*100)+'%';m.style.height='100%';tr.appendChild(m);
-  });
- }
- document.getElementById('g-sub').textContent=`開工 ${fmt(0)}，預計 ${total} 天完工（約 ${fmt(total)}）。下方為各工種進場時程：`;
- document.getElementById('ganttlist').innerHTML=SCHEDULE.slice().sort((a,b)=>a.s-b.s).map(x=>
-  `<div class="g-item"><span class="wt">${x.n}</span><span class="dt">${fmt(x.s)} – ${fmt(x.s+x.d)}（${x.d}天）</span></div>`).join('');
+ const D=s=>new Date(s+"T00:00:00"), off=(a,b)=>Math.round((b-a)/86400000), fmt=d=>(d.getMonth()+1)+"/"+d.getDate();
+ const ok=SCHEDULE.filter(x=>x.a), start=D(ok.map(x=>x.a).sort()[0]), end=D(ok.map(x=>x.b).sort().pop()), total=off(start,end)+1;
+ const now=new Date(), todayOff=(now-start)/86400000;
+ const work=x=>{let n=0;for(let d=D(x.a);d<=D(x.b);d.setDate(d.getDate()+1))if(d.getDay()%6)n++;return n||1;};
+ document.getElementById('ganttchart').innerHTML=SCHEDULE.map(x=>{
+  if(!x.a)return `<div class="g-row"><div class="lab">${x.n}</div><div class="g-track" style="font-size:12px;line-height:26px;padding-left:10px;color:var(--muted)">日期確認中</div></div>`;
+  const s=off(start,D(x.a)), d=off(D(x.a),D(x.b))+1, w=work(x);
+  return `<div class="g-row"><div class="lab">${x.n}</div><div class="g-track"><div class="g-bar g-${x.t} ${todayOff>=s+d?'g-done':''}" style="left:${s/total*100}%;width:${d/total*100}%;${d<2?'padding:0':''}">${d<2?'':w+'天'}</div></div></div>`;
+ }).join('');
+ if(todayOff>=0&&todayOff<=total)document.querySelectorAll('#ganttchart .g-track').forEach(tr=>{
+  const m=document.createElement('div');m.className='g-today';m.style.left=(todayOff/total*100)+'%';m.style.height='100%';tr.appendChild(m);});
+ document.getElementById('g-sub').textContent=`${fmt(start)} 開工，預計 ${fmt(end)} 驗收。各工種進場時程：`;
+ document.getElementById('ganttlist').innerHTML=SCHEDULE.map(x=>`<div class="g-item"><span class="wt">${x.n}</span><span class="dt">${!x.a?'日期確認中':x.a===x.b?fmt(D(x.a)):fmt(D(x.a))+' – '+fmt(D(x.b))+'（'+work(x)+' 個工作天）'}</span></div>`).join('');
 })();
 
 // ===== 發票/保固（吃 Drive 案夾 08_發票、09_保固書 → site_docs.json；檔名＝標題）=====
