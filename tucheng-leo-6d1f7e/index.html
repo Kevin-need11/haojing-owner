@@ -104,6 +104,7 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
   <button data-t="gantt">排程</button>
   <button data-t="site">現場照片</button>
   <button data-t="buy">採購家具</button>
+  <button data-t="docs">發票保固</button>
 </nav>
 
 <main>
@@ -170,6 +171,13 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     <div class="sum"><span>採購進度</span><span id="buysum"></span></div>
     <div id="buygrid"></div>
     <div class="note">採購進度說明：<span class="badge b-pend">待下單</span><span class="badge b-order">已下單</span><span class="badge b-ship">運送中</span><span class="badge b-done">已到貨</span>　每樣東西訂了、大概何時到，都會即時更新。</div>
+  </section>
+
+  <!-- 發票保固 -->
+  <section id="docs">
+    <div class="h2"><span class="dot"></span>發票與保固書</div>
+    <div id="docsbox"></div>
+    <div class="note">※ 採購品的發票與保固書會拍照存放在這裡，需要維修或保固時可直接查閱。點圖可放大。</div>
   </section>
 
   <div class="foot">好厝 HAOJING ・ 讓裝修看得見<br>本頁為 Leo 專屬，請勿外傳</div>
@@ -261,7 +269,7 @@ const BUY=[
  {g:"IKEA",n:"BROGRUND 轉角層架",p:599,st:"pend",ic:"🗄",im:"assets/furniture/ik10_brogrund.jpg",u:"https://www.ikea.com.tw/zh/products/bathroom-accessories/bathroom-shower-and-toilet-solutions/brogrund-art-60408987"},
  {g:"IKEA",n:"FRAMFUSIG 窗簾軌道",p:299,st:"pend",ic:"🪟",im:"assets/furniture/ik12_framfusig.jpg",u:"https://www.ikea.com.tw/zh/products/window-solutions/curtain-rods-rails-and-accessories/framfusig-art-20489532"},
  {g:"IKEA",n:"LACK 邊桌 35x35",p:299,st:"pend",ic:"🪑",im:"assets/furniture/ik11_lack.jpg",u:"https://www.ikea.com.tw/zh/products/sofa-tables/sofa-tables-and-side-tables/lack-art-10514792"},
- {g:"IKEA",n:"VINDKAST 餐桌吊燈 白色 50cm",p:1299,st:"pend",ic:"💡",im:"assets/furniture/ik13_vindkast.jpg",t:"貨號 804.691.21"},
+ {g:"IKEA",n:"VINDKAST 餐桌吊燈 白色 50cm",p:1299,st:"pend",ic:"💡",im:"assets/furniture/ik13_vindkast.jpg",u:"https://www.ikea.com.tw/zh/products/luminaires/pendant-lamps/vindkast-art-80469121"},
  {g:"家具",n:"床組（雙人床架＋床墊）",p:8000,st:"pend",ic:"🛏"},
  {g:"家具",n:"單椅 ×3",p:4500,st:"pend",ic:"🪑"},
  {g:"Momo",n:"Haier 55型 4K 電視",p:11111,st:"pend",ic:"📺",im:"assets/furniture/mo_tv.jpg",u:"https://www.momoshop.com.tw/product/15394082"},
@@ -320,6 +328,21 @@ const SCHEDULE=[
  document.getElementById('ganttlist').innerHTML=SCHEDULE.slice().sort((a,b)=>a.s-b.s).map(x=>
   `<div class="g-item"><span class="wt">${x.n}</span><span class="dt">${fmt(x.s)} – ${fmt(x.s+x.d)}（${x.d}天）</span></div>`).join('');
 })();
+
+// ===== 發票/保固（吃 Drive 案夾 08_發票、09_保固書 → site_docs.json；檔名＝標題）=====
+fetch('site_docs.json').then(r=>r.json()).catch(()=>[]).then(docs=>{
+ const box=document.getElementById('docsbox');
+ [["發票","🧾"],["保固書","🛡"]].forEach(([k,ic])=>{
+  const h=document.createElement('div');h.className='zone-label';h.style.marginTop='14px';h.textContent=k;box.appendChild(h);
+  const L=(docs||[]).filter(d=>d.kind===k);
+  if(!L.length){box.insertAdjacentHTML('beforeend',`<div class="ph"><div class="ic">${ic}</div><p>收到${k}後會拍照放在這裡</p></div>`);return;}
+  const g=document.createElement('div');g.className='grid';box.appendChild(g);
+  L.forEach(d=>{const c=document.createElement('div');c.className='card';
+   const m=document.createElement('img');m.src=d.f;m.alt=d.name;m.loading='lazy';
+   const t=document.createElement('div');t.style.cssText='font-size:12px;font-weight:600;padding:8px 10px;word-break:break-all';t.textContent=d.name.replace(/_/g,' ');
+   c.append(m,t);g.appendChild(c);});
+ });
+});
 
 // ===== tab =====
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
