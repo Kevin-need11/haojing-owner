@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>好厝業主專屬室 ｜ 大安四維路</title>
+<style>
+:root{--blue:#2b6cb0;--blue-d:#1a4a7a;--bg:#f4f7fb;--card:#fff;--ink:#1f2d3d;--muted:#5c6b7a;--line:#e3eaf2;
+--ok:#237a4b;--wait:#8a6d00;--pend:#5e6e7e;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;touch-action:manipulation}
+header{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;padding:22px 18px 18px}
+.brand{font-size:13px;letter-spacing:3px;opacity:.85}
+h1{font-size:20px;margin-top:4px;font-weight:700}
+.sub{font-size:13px;opacity:.9;margin-top:6px}
+.meta{display:flex;gap:16px;margin-top:12px;font-size:12px;opacity:.95;flex-wrap:wrap}
+.meta b{font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:#fff;display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1 0 auto;min-width:88px;border:0;background:none;padding:13px 10px;font-size:14px;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
+main{padding:16px 14px 60px;max-width:760px;margin:0 auto}
+section{display:none;animation:f .25s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h2{font-size:17px;font-weight:700;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(31,45,61,.04)}
+.card img{width:100%;display:block}
+main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
+#lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,22,.94);align-items:center;justify-content:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+#lbimg{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);transform-origin:center center;will-change:transform;cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#lbimg.zoom{cursor:grab}
+#lbx{position:fixed;top:10px;right:18px;color:#fff;font-size:36px;cursor:pointer;z-index:10000;line-height:1;font-family:sans-serif}
+#lbhint{position:fixed;bottom:12px;left:0;right:0;color:rgba(255,255,255,.88);font-size:12px;text-align:center;z-index:10000;pointer-events:none}
+.pad{padding:14px}
+.total{background:var(--blue);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.total .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;opacity:.92}
+.total .big{font-size:22px;font-weight:800;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:10px}
+.ph{border:2px dashed var(--line);border-radius:14px;padding:40px 18px;text-align:center;color:var(--muted);background:#fbfdff}
+.ph .ic{font-size:34px}
+.steps{display:flex;gap:6px;margin:14px 0}
+.step{flex:1;text-align:center;font-size:11px;color:var(--pend);cursor:pointer;padding:4px 2px;border-radius:8px}
+.step .bar{height:6px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.step.done .bar{background:var(--ok)} .step.done{color:var(--ok);font-weight:700}
+.step.now .bar{background:var(--wait)} .step.now{color:var(--wait);font-weight:700}
+.step.sel{background:#eef3f9} .step.sel .bar{background:var(--blue)} .step.sel{color:var(--blue);font-weight:700}
+.zone-label{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0 8px;display:flex;align-items:center;gap:6px}
+.zone-label::before{content:"";width:4px;height:14px;background:var(--blue);border-radius:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item .thumb{height:120px;background:#eef3f9;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:30px}
+.item .ip{padding:10px}
+.item .nm{font-size:13px;font-weight:600;line-height:1.35;height:36px;overflow:hidden}
+.item .pr{font-size:14px;color:var(--blue);font-weight:700;margin-top:4px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:7px}
+.b-pend{background:#eef1f4;color:var(--pend)} .b-order{background:#fff6da;color:var(--wait)} .b-ship{background:#e3f0ff;color:var(--blue)} .b-done{background:#e4f6ec;color:var(--ok)}
+.tag{display:inline-block;font-size:11px;background:#eef3f9;color:var(--blue);padding:2px 8px;border-radius:6px;margin-right:6px}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.g-head{display:flex;font-size:11px;color:var(--muted);margin-bottom:6px}
+.g-head .sp{width:94px;flex:none}
+.g-head .days{flex:1;display:flex}
+.g-head .d{flex:1;text-align:center;border-left:1px solid var(--line)}
+.g-row{display:flex;align-items:center;margin-bottom:7px}
+.g-row .lab{width:94px;flex:none;font-size:12px;font-weight:600;padding-right:6px;line-height:1.2}
+.g-track{flex:1;position:relative;height:26px;background:#f1f5f9;border-radius:6px;overflow:hidden}
+.g-bar{position:absolute;top:3px;height:20px;border-radius:5px;display:flex;align-items:center;padding:0 7px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden}
+.g-eng{background:var(--blue)} .g-buy{background:#8a5a10} .g-clean{background:var(--ok)}
+.g-done{opacity:.55}
+.g-today{position:absolute;top:0;width:2px;background:#c62828;z-index:5}
+.g-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.g-legend b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.g-list{margin-top:14px}
+.g-item{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.g-item .wt{font-weight:600} .g-item .dt{color:var(--blue)}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
+.sum{display:flex;justify-content:space-between;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+</style>
+</head>
+<body>
+<script>
+// 鎖定整頁縮放（iOS Safari 無視 user-scalable，需擋 gesture 事件＋雙指 touchmove）
+['gesturestart','gesturechange','gestureend'].forEach(function(ev){
+  document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});
+});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+// 擋 iOS 連點兩下放大
+var _lastTouch=0;
+document.addEventListener('touchend',function(e){var now=Date.now();if(now-_lastTouch<=320)e.preventDefault();_lastTouch=now;},{passive:false});
+</script>
+<header>
+  <div class="brand">好 厝 HAOJING</div>
+  <h1>大安四維路 裝修專案</h1>
+  <div class="sub">好厝業主專屬室 ｜ 一頁看懂：報價 · 平面 · 現場 · 採購</div>
+  <div class="meta"><span>👤 業主 <b>Peggy</b></span><span>📍 大安區四維路</span><span>🗓 2026/12</span></div>
+</header>
+
+<nav>
+  <button class="on" data-t="quote">報價</button>
+  <button data-t="plan">空間規劃</button>
+  <button data-t="gantt">排程</button>
+  <button data-t="site">現場照片</button>
+  <button data-t="buy">採購家具</button>
+</nav>
+
+<main>
+  <!-- 報價 -->
+  <section id="quote" class="on">
+    <div class="h2"><span class="dot"></span>工程報價單</div>
+    <div class="ph"><div class="ic">🧾</div><p>報價整理中，完成後會放在這裡</p></div>
+  </section>
+
+  <!-- 空間規劃 -->
+  <section id="plan">
+    <div class="h2"><span class="dot"></span>空間規劃 ・ 平面與配置</div>
+    <div id="plansbox"></div>
+  </section>
+
+  <!-- 排程 甘特 -->
+  <section id="gantt">
+    <div class="h2"><span class="dot"></span>工程排程 ・ 預計時程</div>
+    <div class="note" id="g-sub" style="margin:0 0 12px">開工日與各工種進場日，業主一眼看懂整個工程怎麼走。</div>
+    <div class="g-legend"><span><b class="g-eng"></b>工程</span><span><b class="g-clean"></b>清潔</span><span><b class="g-buy"></b>採購/進場</span><span style="color:#c62828">│ 今天</span></div>
+    <div id="ganttchart"><div class="ph"><div class="ic">🗓</div><p>排程待工程內容確認後更新</p></div></div>
+    <div class="g-list" id="ganttlist"></div>
+    <div class="note">※ 此為預計時程，實際以現場進度為準，有調整會即時更新。</div>
+  </section>
+
+  <!-- 現場照片 -->
+  <section id="site">
+    <div class="h2"><span class="dot"></span>現場進度 ・ 施工照片</div>
+    <div class="zone-label">平面圖</div>
+    <div id="siteplan" class="card"></div>
+    <div class="zone-label">施工照片（點階段查看）</div>
+    <div class="steps" id="steps"></div>
+    <div id="stagephotos"></div>
+    <div class="note">※ 每個階段的現場照片會自動分門別類上傳，您隨時登入即可看到最新進度。</div>
+  </section>
+
+  <!-- 採購家具 -->
+  <section id="buy">
+    <div class="h2"><span class="dot"></span>預計採購家具家電</div>
+    <div class="sum"><span>採購進度</span><span id="buysum"></span></div>
+    <div id="buygrid"></div>
+    <div class="note">採購進度說明：<span class="badge b-pend">待下單</span><span class="badge b-order">已下單</span><span class="badge b-ship">運送中</span><span class="badge b-done">已到貨</span>　每樣東西訂了、大概何時到，都會即時更新。</div>
+  </section>
+
+  <div class="foot">好厝 HAOJING ・ 讓裝修看得見<br>本頁為 Peggy 專屬，請勿外傳</div>
+</main>
+
+<script>
+// ===== 現場六階段（走A：吃 Drive 案夾照片 site_photos.json；bucket 對應子夾 原始屋況/施工中/完工）=====
+// 照片來源＝師傅上傳到該案 Drive 案夾(03原始屋況/04施工進度/05完工)，排程 _owner_photo_sync.py 自動同步
+const STAGES=[
+ {n:"原始屋況",bucket:"原始屋況"},
+ {n:"拆除",bucket:"施工中"},
+ {n:"水電",bucket:"施工中"},
+ {n:"泥作",bucket:"施工中"},
+ {n:"油漆",bucket:"施工中"},
+ {n:"完工",bucket:"完工"},
+];
+let curStage=0, ALLPHOTOS=[];
+function stState(s){ // 有照片的 bucket→done，最後一個有照片的→now
+ const has=ALLPHOTOS.some(p=>p.stage===s.bucket);
+ return has?'done':'pend';
+}
+function renderStages(){
+ // 找目前進度（最後一個有照片的階段）當 now
+ let last=-1; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;});
+ document.getElementById('steps').innerHTML=STAGES.map((s,i)=>{
+  let cls=stState(s); if(i===last)cls='now';
+  return `<div class="step ${cls==='done'?'done':cls==='now'?'now':''} ${i===curStage?'sel':''}" data-i="${i}"><div class="bar"></div>${s.n}</div>`;
+ }).join('');
+ document.querySelectorAll('#steps .step').forEach(el=>el.onclick=()=>{curStage=+el.dataset.i;renderStages();renderStagePhotos();});
+}
+function renderStagePhotos(){
+ const s=STAGES[curStage], box=document.getElementById('stagephotos');
+ const ph=ALLPHOTOS.filter(p=>p.stage===s.bucket);
+ if(ph.length){
+  box.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${s.bucket}照片 ${ph.length} 張</div><div class="grid">`+
+   ph.map(p=>`<div class="card"><img src="${p.f}" alt="${s.n}" loading="lazy"></div>`).join('')+'</div>';
+ }else{
+  box.innerHTML=`<div class="ph"><div class="ic">📷</div><p>「${s.n}」階段照片施工後上傳</p><p style="font-size:12px;margin-top:6px">師傅拍照丟進案場資料夾即自動顯示</p></div>`;
+ }
+}
+// ===== 圖面（固定欄位 × 命名規則：每種圖面一格，照檔名規則自動吃案夾填入，沒上傳顯示待上傳）=====
+// 命名規則(檔名含關鍵字→欄位)：平面/隔間/配置→平面配置圖·水電/插座/迴路→水電圖·燈→燈具圖·輕鋼架/天花→輕鋼架·油漆→油漆圖·地板/地坪→地板圖
+const PLAN_SLOTS=["平面配置圖","水電圖","燈具圖","輕鋼架","油漆圖","地板圖"];
+const PLAN_FALLBACK={}; // 不用綠紅分區草稿當預設；沒圖就顯示待上傳
+fetch('site_plans.json').then(r=>r.json()).catch(()=>[]).then(plans=>{
+ plans=plans||[];
+ const by={}; plans.forEach(p=>{(by[p.cat]=by[p.cat]||[]).push(p)});
+ // 現場照片頁頂的平面圖＝用乾淨的平面配置圖（不是地板分區草稿）
+ const sp=document.getElementById('siteplan');
+ if(sp){ const pc=by["平面配置圖"];
+  sp.innerHTML=(pc&&pc.length)?`<img src="${pc[0].f}" alt="平面圖" loading="lazy">`
+   :`<div class="ph"><div class="ic">📐</div><p>平面圖整理中</p></div>`;
+ }
+ let html='';
+ PLAN_SLOTS.forEach(cat=>{
+  html+=`<div class="zone-label" style="margin-top:14px">${cat}</div>`;
+  if(by[cat]&&by[cat].length){
+   html+=by[cat].map(p=>`<div class="card"><img src="${p.f}" alt="${cat}" loading="lazy"></div>`).join('');
+  }else if(PLAN_FALLBACK[cat]){
+   html+=`<div class="card"><img src="${PLAN_FALLBACK[cat]}" alt="${cat}" loading="lazy"></div>`;
+  }else{
+   html+=`<div class="ph" style="padding:20px"><div class="ic" style="font-size:24px">📐</div><p style="font-size:13px">此圖面待上傳</p></div>`;
+  }
+ });
+ // 不在固定欄位的其他圖面
+ Object.keys(by).forEach(cat=>{ if(!PLAN_SLOTS.includes(cat)){
+  html+=`<div class="zone-label" style="margin-top:14px">${cat}</div>`+by[cat].map(p=>`<div class="card"><img src="${p.f}" alt="${cat}" loading="lazy"></div>`).join('');
+ }});
+ document.getElementById('plansbox').innerHTML=html;
+});
+
+fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
+ let last=0; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;}); curStage=last;
+ renderStages();renderStagePhotos();}).catch(()=>{renderStages();renderStagePhotos();});
+
+// ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
+const BUY=[];
+const LBL={pend:["待下單","b-pend"],order:["已下單","b-order"],ship:["運送中","b-ship"],done:["已到貨","b-done"]};
+document.getElementById('buygrid').innerHTML=!BUY.length?'<div class="ph"><div class="ic">🛋</div><p>採購清單待確認後更新</p></div>':
+ '<div class="grid">'+BUY.map(x=>{const[t,c]=LBL[x.st];return`
+ <div class="item"><div class="thumb">${x.im?`<img src="${x.im}" alt="${x.n}" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:8px;background:#fff">`:x.ic}</div><div class="ip">
+ <div><span class="tag">${x.g}</span></div>
+ <div class="nm">${x.n}</div><div class="pr">NT$ ${x.p.toLocaleString()}</div>
+ <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
+const done=BUY.filter(x=>x.st==='done').length;
+document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
+
+// ===== 排程 甘特（開工日＋各工種進場日＋工期）=====
+const START="";
+const SCHEDULE=[];
+(function(){
+ if(!SCHEDULE.length)return;
+ const start=new Date(START+"T00:00:00");
+ const total=Math.max.apply(null,SCHEDULE.map(x=>x.s+x.d));
+ const today=new Date(); const todayOff=(today-start)/86400000;
+ const fmt=o=>{const dd=new Date(start.getTime()+o*86400000);return (dd.getMonth()+1)+"/"+dd.getDate();};
+ let chart='';
+ SCHEDULE.forEach(x=>{
+  const done=todayOff>=x.s+x.d;
+  chart+=`<div class="g-row"><div class="lab">${x.n}</div><div class="g-track">`+
+    `<div class="g-bar g-${x.t} ${done?'g-done':''}" style="left:${x.s/total*100}%;width:${x.d/total*100}%">${x.d}天</div>`+
+    `</div></div>`;
+ });
+ document.getElementById('ganttchart').innerHTML=chart;
+ if(todayOff>=0&&todayOff<=total){
+  document.querySelectorAll('#ganttchart .g-track').forEach(tr=>{
+   const m=document.createElement('div');m.className='g-today';m.style.left=(todayOff/total*100)+'%';m.style.height='100%';tr.appendChild(m);
+  });
+ }
+ document.getElementById('g-sub').textContent=`開工 ${fmt(0)}，預計 ${total} 天完工（約 ${fmt(total)}）。下方為各工種進場時程：`;
+ document.getElementById('ganttlist').innerHTML=SCHEDULE.slice().sort((a,b)=>a.s-b.s).map(x=>
+  `<div class="g-item"><span class="wt">${x.n}</span><span class="dt">${fmt(x.s)} – ${fmt(x.s+x.d)}（${x.d}天）</span></div>`).join('');
+})();
+
+// ===== tab =====
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+
+<div id="lb">
+  <span id="lbx" onclick="lbClose()">×</span>
+  <img id="lbimg" alt="放大檢視" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <div id="lbhint">點照片放大／可拖動看細節　·　再點縮回　·　空白處或 × 關閉</div>
+</div>
+
+<script>
+// ===== 照片點擊放大（燈箱）：網頁鎖定、只縮放照片本身 =====
+(function(){
+  var lb=document.getElementById('lb'), im=document.getElementById('lbimg');
+  var st={sc:1,tx:0,ty:0,nat:1,down:false,moved:false,px:0,py:0,sx:0,sy:0};
+  function apply(){im.style.transform='translate('+st.tx+'px,'+st.ty+'px) scale('+st.sc+')';}
+  window.lbOpen=function(src){st={sc:1,tx:0,ty:0,nat:1,down:false,moved:false,px:0,py:0,sx:0,sy:0};
+    im.classList.remove('zoom');im.src=src;im.onload=function(){st.nat=im.naturalWidth||1;};apply();
+    lb.style.display='flex';document.body.style.overflow='hidden';};
+  window.lbClose=function(){lb.style.display='none';document.body.style.overflow='';};
+  function toggleZoom(){
+    if(st.sc===1){var w=im.getBoundingClientRect().width||1; var f=st.nat/w; st.sc=Math.max(2,Math.min(5,f||2.5)); im.classList.add('zoom');}
+    else{st.sc=1;st.tx=0;st.ty=0;im.classList.remove('zoom');}
+    apply();
+  }
+  im.addEventListener('pointerdown',function(e){st.down=true;st.moved=false;st.px=e.clientX;st.py=e.clientY;st.sx=st.tx;st.sy=st.ty;try{im.setPointerCapture(e.pointerId);}catch(_){}});
+  im.addEventListener('pointermove',function(e){if(!st.down)return;var dx=e.clientX-st.px,dy=e.clientY-st.py;if(Math.abs(dx)+Math.abs(dy)>5)st.moved=true;if(st.sc>1){st.tx=st.sx+dx;st.ty=st.sy+dy;apply();}});
+  im.addEventListener('pointerup',function(e){e.stopPropagation();st.down=false;if(!st.moved)toggleZoom();});
+  lb.addEventListener('click',function(e){if(e.target===lb)lbClose();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lbClose();});
+  document.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&e.target.closest('main')&&e.target.id!=='lbimg'){lbOpen(e.target.currentSrc||e.target.src);}});
+})();
+</script>
+</body>
+</html>
