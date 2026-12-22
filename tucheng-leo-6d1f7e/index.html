@@ -49,6 +49,8 @@ main .card img,main #siteplan img,main .thumb img{cursor:zoom-in}
 .payr b{font-size:17px;white-space:nowrap}
 .payr small{display:block;font-size:12px;color:var(--muted)}
 .payr.now b{font-size:22px;color:var(--blue)}
+.payr.paid b{color:var(--ok);text-align:right}
+.payr.paid i{display:block;font-size:12px;font-style:normal;font-weight:700}
 .bank{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
 .bank div{display:flex;align-items:center;gap:10px;padding:4px 0}
 .bank span{color:var(--muted);flex:none}
@@ -134,8 +136,8 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     <div class="card pay">
       <div class="payh">付款資訊</div>
       <div class="payr"><span>工程總金額（未稅）</span><b>NT$ 378,603</b></div>
-      <div class="payr now"><span>簽約訂金 30%<small>簽約後先匯這筆</small></span><b>NT$ 113,581</b></div>
-      <div class="payr"><span>尾款 70%<small>完工驗收後支付</small></span><b>NT$ 265,022</b></div>
+      <div class="payr paid"><span>簽約訂金 30%<small>2026/12/22 已收到，謝謝您</small></span><b>NT$ 113,581<i>✓ 已收</i></b></div>
+      <div class="payr"><span>尾款 70%<small>完工驗收後再支付，現在不用匯</small></span><b>NT$ 265,022</b></div>
       <div class="bank">
         <div><span>銀行</span><b>元大銀行（806）</b></div>
         <div><span>戶名</span><b>林柏蒼</b></div>
