@@ -97,6 +97,7 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
 
 <nav>
   <button class="on" data-t="quote">報價</button>
+  <button data-t="render">示意圖</button>
   <button data-t="plan">空間規劃</button>
   <button data-t="gantt">排程</button>
   <button data-t="site">現場照片</button>
@@ -114,6 +115,43 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     </div>
     <div class="card"><img src="assets/報價v19.jpg" alt="報價單"></div>
     <div class="note">※ 數量依現場丈量後調整。本報價有效期 30 天，實際以正式合約為準。</div>
+  </section>
+
+  <!-- 示意圖 -->
+  <section id="render">
+    <div class="h2"><span class="dot"></span>完工示意圖</div>
+    <div class="zone-label" style="margin-top:14px">A 房</div>
+    <div class="card"><img src="assets/render/A_corner_v2.jpg?v=12232343" alt="A 房 從房門往裡看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從房門往裡看</div></div>
+    <div class="card"><img src="assets/render/A_west_v3.jpg?v=12232343" alt="A 房 床頭牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭牆</div></div>
+    <div class="card"><img src="assets/render/A_south_v1.jpg?v=12232343" alt="A 房 窗戶面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">窗戶面</div></div>
+    <div class="card"><img src="assets/render/A_north_v1.jpg?v=12232343" alt="A 房 房門面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">房門面</div></div>
+    <div class="card"><img src="assets/render/A_east_v1.jpg?v=12232343" alt="A 房 書桌面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">書桌面</div></div>
+    <div class="zone-label" style="margin-top:14px">B 房</div>
+    <div class="card"><img src="assets/render/B_corner_v1.jpg?v=12232343" alt="B 房 從房門往裡看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從房門往裡看</div></div>
+    <div class="card"><img src="assets/render/B_west_v1.jpg?v=12232343" alt="B 房 床頭牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭牆</div></div>
+    <div class="card"><img src="assets/render/B_north_v1.jpg?v=12232343" alt="B 房 窗戶面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">窗戶面</div></div>
+    <div class="card"><img src="assets/render/B_south_v1.jpg?v=12232343" alt="B 房 房門面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">房門面</div></div>
+    <div class="card"><img src="assets/render/B_east_v1.jpg?v=12232343" alt="B 房 冷氣面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">冷氣面</div></div>
+    <div class="zone-label" style="margin-top:14px">C 房</div>
+    <div class="card"><img src="assets/render/C_corner_v1.jpg?v=12232343" alt="C 房 從房門往裡看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從房門往裡看</div></div>
+    <div class="card"><img src="assets/render/C_east_v1.jpg?v=12232343" alt="C 房 床頭牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭牆</div></div>
+    <div class="card"><img src="assets/render/C_north_v1.jpg?v=12232343" alt="C 房 窗戶面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">窗戶面</div></div>
+    <div class="card"><img src="assets/render/C_south_v1.jpg?v=12232343" alt="C 房 房門面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">房門面</div></div>
+    <div class="card"><img src="assets/render/C_west_v1.jpg?v=12232343" alt="C 房 冷氣面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">冷氣面</div></div>
+    <div class="zone-label" style="margin-top:14px">D 房</div>
+    <div class="card"><img src="assets/render/D_corner_v1.jpg?v=12232343" alt="D 房 從房門往裡看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">從房門往裡看</div></div>
+    <div class="card"><img src="assets/render/D_east_v1.jpg?v=12232343" alt="D 房 床頭牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">床頭牆</div></div>
+    <div class="card"><img src="assets/render/D_south_v1.jpg?v=12232343" alt="D 房 窗戶面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">窗戶面</div></div>
+    <div class="card"><img src="assets/render/D_north_v1.jpg?v=12232343" alt="D 房 房門面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">房門面</div></div>
+    <div class="card"><img src="assets/render/D_west_v1.jpg?v=12232343" alt="D 房 冷氣面" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">冷氣面</div></div>
+    <div class="zone-label" style="margin-top:14px">公共區</div>
+    <div class="card"><img src="assets/render/PUB_corner_dining_v1.jpg?v=12232343" alt="公共區 大門進來看餐桌區" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">大門進來看餐桌區</div></div>
+    <div class="card"><img src="assets/render/PUB_corner_sofa_v1.jpg?v=12232343" alt="公共區 走道看沙發區" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">走道看沙發區</div></div>
+    <div class="card"><img src="assets/render/PUB_west_v1.jpg?v=12232343" alt="公共區 餐桌牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">餐桌牆</div></div>
+    <div class="card"><img src="assets/render/PUB_south_v1.jpg?v=12232343" alt="公共區 沙發牆" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">沙發牆</div></div>
+    <div class="card"><img src="assets/render/PUB_north_v1.jpg?v=12232343" alt="公共區 往廚房看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">往廚房看</div></div>
+    <div class="card"><img src="assets/render/PUB_east_v1.jpg?v=12232343" alt="公共區 往主浴室看" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">往主浴室看</div></div>
+    <div class="note">※ 示意圖供參考，實際顏色、材質與尺寸以現場完工及確認的選樣為準。床和椅子為示意款式，窗戶與舊衣櫃尺寸待現場丈量。</div>
   </section>
 
   <!-- 空間規劃 -->
