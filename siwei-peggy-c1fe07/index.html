@@ -246,6 +246,7 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     <div class="h2"><span class="dot"></span>預計採購家具家電</div>
     <div class="sum"><span>採購進度</span><span id="buysum"></span></div>
     <div id="buygrid"></div>
+    <div class="note">金額為報價單「軟裝採購」的預估價，未稅、未含監工費；標 ×數量的是該項總價。</div>
     <div class="note">採購進度說明：<span class="badge b-pend">待下單</span><span class="badge b-order">已下單</span><span class="badge b-ship">運送中</span><span class="badge b-done">已到貨</span>　每樣東西訂了、大概何時到，都會即時更新。</div>
   </section>
 
@@ -323,7 +324,35 @@ fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
  renderStages();renderStagePhotos();}).catch(()=>{renderStages();renderStagePhotos();});
 
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
-const BUY=[];
+const BUY=[
+ {g:"家具", n:"雙人床組（床架＋床墊） ×4", p:32000, st:"pend", ic:"🛏"},
+ {g:"家具", n:"床頭櫃 ×4（款式確認中）", p:6000, st:"pend", ic:"🗄"},
+ {g:"IKEA", n:"書桌 ×4", p:3596, st:"pend", ic:"🪑", im:"assets/furniture/ik01_linnmon.jpg"},
+ {g:"家具", n:"單椅 ×4", p:6000, st:"pend", ic:"🪑"},
+ {g:"IKEA", n:"三門衣櫃", p:3199, st:"pend", ic:"🚪", im:"assets/furniture/ik06_kleppstad_wd.jpg"},
+ {g:"IKEA", n:"雙門衣櫃", p:2499, st:"pend", ic:"🚪"},
+ {g:"窗簾", n:"窗簾 4 間", p:20000, st:"pend", ic:"🪟"},
+ {g:"家電", n:"洗脫烘洗衣機", p:11880, st:"pend", ic:"🧺", im:"assets/furniture/mo_washer.jpg"},
+ {g:"運費", n:"IKEA 宅配＋組裝（含樓層費）", p:3151, st:"pend", ic:"🚚"},
+ {g:"家電", n:"公用微波爐", p:1548, st:"pend", ic:"🍲", im:"assets/furniture/mo_micro.jpg"},
+ {g:"家具", n:"廚房收納櫃", p:1766, st:"pend", ic:"🗄", im:"assets/furniture/mo_cabinet_tzumii.jpg"},
+ {g:"家電", n:"電熱水壺", p:579, st:"pend", ic:"🫖", im:"assets/furniture/mo_kettle.jpg"},
+ {g:"家電", n:"手持吸塵器", p:664, st:"pend", ic:"🧹", im:"assets/furniture/mo_vacuum.jpg"},
+ {g:"用品", n:"掃把畚箕組", p:279, st:"pend", ic:"🧹"},
+ {g:"IKEA", n:"餐桌", p:2999, st:"pend", ic:"🍽"},
+ {g:"IKEA", n:"餐椅 ×4", p:3196, st:"pend", ic:"🪑"},
+ {g:"IKEA", n:"兩人沙發", p:3299, st:"pend", ic:"🛋"},
+ {g:"IKEA", n:"小邊桌", p:479, st:"pend", ic:"🪑"},
+ {g:"IKEA", n:"鞋櫃 ×2", p:4998, st:"pend", ic:"👟", im:"assets/furniture/ik05_kleppstad_shoe.jpg"},
+ {g:"IKEA", n:"單人沙發（D 房）", p:2399, st:"pend", ic:"🛋"},
+ {g:"IKEA", n:"更衣鏡", p:1499, st:"pend", ic:"🪞", im:"assets/furniture/ik08_nissedal.jpg"},
+ {g:"IKEA", n:"餐桌吊燈", p:1299, st:"pend", ic:"💡", im:"assets/furniture/ik13_vindkast.jpg"},
+ {g:"IKEA", n:"落地燈（公共區）", p:1299, st:"pend", ic:"💡"},
+ {g:"IKEA", n:"雙頭落地燈（D 房）", p:549, st:"pend", ic:"💡"},
+ {g:"IKEA", n:"床頭燈 ×3", p:1647, st:"pend", ic:"💡", im:"assets/furniture/ik09_solklint.jpg"},
+ {g:"IKEA", n:"燈泡 ×6", p:1074, st:"pend", ic:"💡"},
+ {g:"IKEA", n:"雙頭落地燈小燈泡（E14）", p:199, st:"pend", ic:"💡"}
+];
 const LBL={pend:["待下單","b-pend"],order:["已下單","b-order"],ship:["運送中","b-ship"],done:["已到貨","b-done"]};
 document.getElementById('buygrid').innerHTML=!BUY.length?'<div class="ph"><div class="ic">🛋</div><p>採購清單待確認後更新</p></div>':
  '<div class="grid">'+BUY.map(x=>{const[t,c]=LBL[x.st];return`
@@ -332,7 +361,7 @@ document.getElementById('buygrid').innerHTML=!BUY.length?'<div class="ph"><div c
  <div class="nm">${x.n}</div><div class="pr">NT$ ${x.p.toLocaleString()}</div>
  <span class="badge ${c}">${t}</span></div></div>`}).join('')+'</div>';
 const done=BUY.filter(x=>x.st==='done').length;
-document.getElementById('buysum').innerHTML=`共 ${BUY.length} 件 ・ 已到貨 <b style="color:var(--ok)">${done}</b> 件`;
+document.getElementById('buysum').innerHTML=`共 ${BUY.length} 項 ・ 合計 NT$ ${BUY.reduce((a,x)=>a+x.p,0).toLocaleString()} ・ 已到貨 <b style="color:var(--ok)">${done}</b> 項`;
 
 // ===== 排程 甘特（開工日＋各工種進場日＋工期）=====
 const START="";
