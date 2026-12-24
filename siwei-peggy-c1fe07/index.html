@@ -98,6 +98,7 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
 <nav>
   <button class="on" data-t="quote">報價</button>
   <button data-t="render">示意圖</button>
+  <button data-t="market">周遭行情</button>
   <button data-t="plan">空間規劃</button>
   <button data-t="gantt">排程</button>
   <button data-t="site">現場照片</button>
@@ -181,6 +182,37 @@ document.addEventListener('touchend',function(e){var now=Date.now();if(now-_last
     <div class="card"><img src="assets/render/still_seg6_last.jpg?v=12240309" alt="入戶影片草稿（照走進去的順序） 第 6 段　D 房・結尾" loading="lazy"><div class="pad" style="font-size:13px;font-weight:600;padding:10px 14px">第 6 段　D 房・結尾</div></div>
     <div class="note">※ 示意圖供參考，實際顏色、材質與尺寸以現場完工及確認的選樣為準。床和椅子為示意款式，窗戶與舊衣櫃尺寸待現場丈量。「佈置參考」和「入戶影片草稿」裡的地毯、桌燈、盆栽、抱枕、床尾毯等小物是示意佈置，不在報價內。影片草稿是影片會用到的畫面，正式影片製作中。</div>
   </section>
+
+  <!-- MARKET -->
+  <section id="market">
+    <div class="h2"><span class="dot"></span>周遭行情 ・ 四間雅房租金預估</div>
+    <div class="total">
+      <div class="row"><span>每間月租</span><span>NT$ 13,800～15,850</span></div>
+      <div class="row"><span>中間值</span><span>NT$ 14,000</span></div>
+      <div class="row big" style="font-size:19px;white-space:nowrap"><span>四間月租合計</span><span> 55,200～63,400</span></div>
+      <div class="row"><span>四間都租出去，照中間值算</span><span>NT$ 56,000</span></div>
+    </div>
+    <div class="card"><div class="pad" style="font-size:14px">
+      <b>這個數字怎麼來的</b><br>我們找了大安區整理過的雅房，近 90 天有 7 戶、11 間，取中間那一半的價格。其中 4 間在同一戶。<br>這是房東刊登的開價，不是成交價，也不是保證租金。查詢日 2026/12/24。
+    </div></div>
+    <div class="card"><div class="pad" style="font-size:14px">
+      <b>這批刊登裡，租金偏高的</b><br>・離捷運近：忠孝敦化走路 3 分鐘，15,900。<br>・全新整修，網路、垃圾代收、清潔都含在租金裡：師大夜市旁，最高 18,800。<br><br>
+      <b>租金偏低的</b><br>・管理費另外收：9,800 和 11,800 這兩間，加上管理費是 10,800 和 12,400。<br>・沒有自然光：近師大那間 13,800，首月還折 3,000。<br><br>
+      <b>四間不一定同價</b><br>師大夜市旁那一戶也是四間雅房，最低 13,800，最高 18,800，差了 5,000。
+    </div></div>
+    <div class="zone-label" style="margin-top:18px">附近的刊登截圖（點圖可放大）</div>
+    <div class="card"><img src="assets/market/m01.jpg?v=12242200" alt="大安站旁 雅房刊登截圖" loading="lazy"><img src="assets/market/m02.jpg?v=12242200" alt="大安站旁 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 13,800、14,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">大安站旁</div><div style="font-size:13px;color:var(--muted)">貼文寫走路 1 分鐘</div><div style="font-size:13px;margin-top:6px">同一戶的兩間。共用客廳、餐廳、廚房，家具配好。13,800 那間一週前開 14,800，後來降了 1,000。</div><div class="note" style="margin-top:6px">刊登 2026/11/23、11/25　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m03.jpg?v=12242200" alt="通化街 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 14,000<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">通化街</div><div style="font-size:13px;color:var(--muted)">離六張犁站約 263 公尺</div><div style="font-size:13px;margin-top:6px">半年內裝潢，租金含網路和清潔費，三個月就能租。</div><div class="note" style="margin-top:6px">刊登 2026/12/10　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m04.jpg?v=12242200" alt="通化街 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 9,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">通化街</div><div style="font-size:13px;color:var(--muted)">貼文沒寫距離</div><div style="font-size:13px;margin-top:6px">管理費另收 1,000，每月有人打掃公共區。</div><div class="note" style="margin-top:6px">刊登 2026/11/20　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m05.jpg?v=12242200" alt="樂業街 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 11,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">樂業街</div><div style="font-size:13px;color:var(--muted)">六張犁站，沒寫距離</div><div style="font-size:13px;margin-top:6px">管理費另收 600，每月有人打掃公共區。</div><div class="note" style="margin-top:6px">刊登 2026/11/02　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m06.jpg?v=12242200" alt="忠孝敦化 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 15,900<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">忠孝敦化</div><div style="font-size:13px;color:var(--muted)">貼文寫走路 3 分鐘</div><div style="font-size:13px;margin-top:6px">公寓 4 樓，含網路和垃圾代收，可以開火、養貓。</div><div class="note" style="margin-top:6px">刊登 2026/12/03　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m07.jpg?v=12242200" alt="近師大 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 13,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">近師大</div><div style="font-size:13px;color:var(--muted)">台電大樓站，沒寫距離</div><div style="font-size:13px;margin-top:6px">有窗但沒有自然光。兩週內起租，首月折 3,000。</div><div class="note" style="margin-top:6px">刊登 2026/10/11　｜　查詢 2026/12/24</div></div></div>
+    <div class="card"><img src="assets/market/m08.jpg?v=12242200" alt="師大夜市旁 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 13,800～18,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">師大夜市旁</div><div style="font-size:13px;color:var(--muted)">貼文寫離古亭站 5 分鐘</div><div style="font-size:13px;margin-top:6px">公寓 2 樓，一戶四間雅房。全新整修，限女生，含網路、垃圾代收和公共區清潔。</div><div class="note" style="margin-top:6px">刊登 2026/10/13　｜　查詢 2026/12/24</div></div></div>
+    <div class="zone-label" style="margin-top:18px">較早的刊登（超過 90 天，沒算進估算）</div>
+    <div class="card"><img src="assets/market/m09.jpg?v=12242200" alt="信義路三段 雅房刊登截圖" loading="lazy"><div class="pad"><div style="font-size:18px;font-weight:800;color:var(--blue)">NT$ 13,800<span style="font-size:13px;font-weight:600"> ／月・每間</span></div><div style="font-size:14px;font-weight:700;margin-top:4px">信義路三段</div><div style="font-size:13px;color:var(--muted)">貼文寫離大安站 3 分鐘</div><div style="font-size:13px;margin-top:6px">管理費另收 1,000，可以短租。</div><div class="note" style="margin-top:6px">刊登 2026/09/02　｜　查詢 2026/12/24</div></div></div>
+    <div class="note">※ 截圖保留刊登當時的內容，發文者的帳號和聯絡方式已經遮住。房間可能已經租出去。目前只查過一次，還看不出漲跌。</div>
+  </section>
+  <!-- /MARKET -->
 
   <!-- 空間規劃 -->
   <section id="plan">
