@@ -246,13 +246,14 @@ const STAGES=[
  {n:"完工",bucket:"完工"},
 ];
 let curStage=0, ALLPHOTOS=[];
+const inStage=(p,s)=>p.stage===s.bucket&&(s.bucket!=='施工中'||p.step===s.n); // 施工照依檔名開頭工種分格
 function stState(s){ // 有照片的 bucket→done，最後一個有照片的→now
- const has=ALLPHOTOS.some(p=>p.stage===s.bucket);
+ const has=ALLPHOTOS.some(p=>inStage(p,s));
  return has?'done':'pend';
 }
 function renderStages(){
  // 找目前進度（最後一個有照片的階段）當 now
- let last=-1; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;});
+ let last=-1; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>inStage(p,s)))last=i;});
  document.getElementById('steps').innerHTML=STAGES.map((s,i)=>{
   let cls=stState(s); if(i===last)cls='now';
   return `<div class="step ${cls==='done'?'done':cls==='now'?'now':''} ${i===curStage?'sel':''}" data-i="${i}"><div class="bar"></div>${s.n}</div>`;
@@ -261,9 +262,9 @@ function renderStages(){
 }
 function renderStagePhotos(){
  const s=STAGES[curStage], box=document.getElementById('stagephotos');
- const ph=ALLPHOTOS.filter(p=>p.stage===s.bucket);
+ const ph=ALLPHOTOS.filter(p=>inStage(p,s));
  if(ph.length){
-  box.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${s.bucket}照片 ${ph.length} 張</div><div class="grid">`+
+  box.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${s.n}照片 ${ph.length} 張</div><div class="grid">`+
    ph.map(p=>`<div class="card"><img src="${p.f}" alt="${s.n}" loading="lazy"></div>`).join('')+'</div>';
  }else{
   box.innerHTML=`<div class="ph"><div class="ic">📷</div><p>「${s.n}」階段照片施工後上傳</p><p style="font-size:12px;margin-top:6px">師傅拍照丟進案場資料夾即自動顯示</p></div>`;
@@ -300,8 +301,8 @@ fetch('site_plans.json').then(r=>r.json()).catch(()=>[]).then(plans=>{
  document.getElementById('plansbox').innerHTML=html;
 });
 
-fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];
- let last=0; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>p.stage===s.bucket))last=i;}); curStage=last;
+fetch('site_photos.json').then(r=>r.json()).then(d=>{ALLPHOTOS=d||[];if(ALLPHOTOS.some(p=>p.step==='其他施工'))STAGES.splice(STAGES.length-1,0,{n:'其他施工',bucket:'施工中'});
+ let last=0; STAGES.forEach((s,i)=>{if(ALLPHOTOS.some(p=>inStage(p,s)))last=i;}); curStage=last;
  renderStages();renderStagePhotos();}).catch(()=>{renderStages();renderStagePhotos();});
 
 // ===== 採購清單（status: pend待下單 / order已下單 / ship運送中 / done已到）=====
